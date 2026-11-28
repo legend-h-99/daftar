@@ -86,6 +86,9 @@ model User {
   updatedAt     DateTime? @default(now()) @updatedAt @db.Timestamp(6)
   // Bumped on password change; the Edge function rejects tokens with an older value.
   tokenVersion  Int       @default(0)
+  // Added in production by 20261107104241_auth_session_hardening and bumped by
+  // reset_password_and_revoke_sessions(). The Edge function reads tokenVersion only.
+  sessionVersion Int      @default(0)
 
   emailVerifications EmailVerification[]
   passwordResets     PasswordReset[]
@@ -363,6 +366,8 @@ model InvoicePayment {
   source     String
 
   @@index([businessId, occurredAt], map: "InvoicePayment_business_date_idx")
+  // Production index from 20261107104241_auth_session_hardening.
+  @@index([invoiceId])
 }
 
 // Idempotency records for mutating API requests.

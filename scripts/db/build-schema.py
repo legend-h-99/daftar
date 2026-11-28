@@ -43,7 +43,11 @@ END $$;
 CREATE SCHEMA IF NOT EXISTS auth;
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql
   AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;'''
+GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
+-- Supabase installs pgcrypto in the "extensions" schema; production migration
+-- 20261107104241_auth_session_hardening calls extensions.digest() (#101).
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions;'''
 
 # Columns production has on these tables but no recorded migration adds.
 # Kept identical to tests/red-team/bootstrap-audit.py.
