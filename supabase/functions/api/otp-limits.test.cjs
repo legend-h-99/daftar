@@ -58,7 +58,7 @@ function harness({ answer = async () => ({ data: null, error: null }) } = {}) {
   vm.runInContext(js, context)
   const post = (path, body, ip = null) => context.handleRequest(new Request(`https://test${path}`, {
     method: 'POST', body: JSON.stringify(body),
-    headers: ip ? { 'cf-connecting-ip': ip, 'x-daftar-edge-secret': EDGE_SECRET } : {},
+    headers: ip ? { 'x-daftar-client-ip': ip, 'x-daftar-edge-secret': EDGE_SECRET } : {},
   }))
   return { context, provider, post }
 }

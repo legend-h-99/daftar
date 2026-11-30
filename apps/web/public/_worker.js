@@ -63,10 +63,12 @@ async function proxy(request, env, url) {
   if (token && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) {
     headers.set("Authorization", `Bearer ${token}`);
   }
-  // Cloudflare supplies this header, preventing browser spoofing of rate-limit IPs.
+  // Cloudflare supplies CF-Connecting-IP, so a browser cannot spoof it. It is forwarded under a
+  // custom name because Cloudflare may overwrite CF-Connecting-IP on the Worker's own outbound
+  // request, which would put every web user in one rate-limit bucket.
   const ip = request.headers.get("CF-Connecting-IP");
-  if (ip) headers.set("CF-Connecting-IP", ip);
-  // The Edge function trusts CF-Connecting-IP only together with this secret (see clientIp there).
+  if (ip) headers.set("x-daftar-client-ip", ip);
+  // The Edge function trusts x-daftar-client-ip only together with this secret (see clientIp there).
   if (env.EDGE_SHARED_SECRET) headers.set("x-daftar-edge-secret", env.EDGE_SHARED_SECRET);
   try {
     const upstream = await fetch(target, {

@@ -428,7 +428,7 @@ describe('deployed Supabase API security', () => {
       const { handler, database } = edgeApi({ EDGE_SHARED_SECRET: secret });
       const vouched = new Request('https://project.supabase.co/functions/v1/api/analytics/events', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '203.0.113.9', 'x-daftar-edge-secret': secret },
+        headers: { 'Content-Type': 'application/json', 'x-daftar-client-ip': '203.0.113.9', 'x-daftar-edge-secret': secret },
         body: JSON.stringify(event),
       });
       expect((await handler(vouched)).status).toBe(204);
@@ -496,14 +496,19 @@ describe('deployed Supabase API security', () => {
     const ipChecks = (rpc: jest.Mock) => rpc.mock.calls.filter(([name]) => name === 'consume_auth_rate_limit').length;
 
     const direct = edgeApi({ ...phoneLogin, EDGE_SHARED_SECRET: edgeSecret });
-    await direct.handler(otpRequest({ 'cf-connecting-ip': '203.0.113.9' }));
+    await direct.handler(otpRequest({ 'x-daftar-client-ip': '203.0.113.9' }));
     // Only the per-phone buckets (per minute and per hour): a caller-chosen IP never becomes a bucket.
     expect(ipChecks(direct.database.rpc)).toBe(2);
 
     const trusted = edgeApi({ ...phoneLogin, EDGE_SHARED_SECRET: edgeSecret });
-    await trusted.handler(otpRequest({ 'cf-connecting-ip': '203.0.113.9', 'x-daftar-edge-secret': edgeSecret }));
+    await trusted.handler(otpRequest({ 'x-daftar-client-ip': '203.0.113.9', 'x-daftar-edge-secret': edgeSecret }));
     // Global IP bucket, the per-minute IP and phone buckets, the hourly phone bucket and the hourly IP bucket.
     expect(ipChecks(trusted.database.rpc)).toBe(5);
+
+    // Cloudflare may rewrite CF-Connecting-IP on the Worker's own request, so the function ignores it.
+    const rewritten = edgeApi({ ...phoneLogin, EDGE_SHARED_SECRET: edgeSecret });
+    await rewritten.handler(otpRequest({ 'cf-connecting-ip': '203.0.113.9', 'x-daftar-edge-secret': edgeSecret }));
+    expect(ipChecks(rewritten.database.rpc)).toBe(2);
   });
 
   it('spends the new-number budget on unknown numbers and leaves existing users their own budget', async () => {
@@ -622,7 +627,7 @@ describe('deployed Supabase API security', () => {
     // Sent the way the Worker sends it: its client address and its edge secret.
     const response = await handler(new Request('https://project.supabase.co/functions/v1/api/auth/email/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '203.0.113.9', 'x-daftar-edge-secret': edgeSecret },
+      headers: { 'Content-Type': 'application/json', 'x-daftar-client-ip': '203.0.113.9', 'x-daftar-edge-secret': edgeSecret },
       body: JSON.stringify({ email: 'audit@example.invalid', password: 'wrong-password' }),
     }));
 
@@ -1267,6 +1272,28 @@ describe('platform admin and support', () => {
     expect(sent.status).toBe(200);
     expect(pending.inserts.EmailVerification?.[0]).toMatchObject({ userId: 'user-target' });
     expect(pending.inserts.AdminAuditLog?.[0]).toMatchObject({ action: 'VERIFICATION_LINK', result: 'SENT' });
+  });
+
+  it('resends a verification link to a new registrant who has no password yet', async () => {
+    const { handler, token, inserts } = adminApi({ target: { id: 'user-target', email: 'new@example.invalid', googleId: null, emailVerified: false, passwordHash: null } });
+    const response = await handler(request('/admin/users/user-target/verification-email', 'POST', {}, token));
+    expect(response.status).toBe(200);
+    expect(inserts.EmailVerification?.[0]).toMatchObject({ userId: 'user-target' });
+  });
+
+  it('never sends a verification link to a Google-linked account', async () => {
+    const { handler, token, inserts } = adminApi({ target: { id: 'user-target', email: 'g@example.invalid', googleId: 'g-2', emailVerified: false, passwordHash: null } });
+    const response = await handler(request('/admin/users/user-target/verification-email', 'POST', {}, token));
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ code: 'NO_PASSWORD_LOGIN' });
+    expect(inserts.EmailVerification).toBeUndefined();
+  });
+
+  it('refuses a password reset for a registrant who has not set a password', async () => {
+    const { handler, token, inserts } = adminApi({ target: { id: 'user-target', email: 'new@example.invalid', googleId: null, emailVerified: false, passwordHash: null } });
+    const response = await handler(request('/admin/users/user-target/password-reset', 'POST', {}, token));
+    expect(response.status).toBe(409);
+    expect(inserts.PasswordReset).toBeUndefined();
   });
 
   it('answers 404 for an unknown target user', async () => {

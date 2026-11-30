@@ -181,7 +181,8 @@ function err(msg: string, status = 400, code?: string, extra: Record<string, unk
 function clientIp(req: Request): string | null {
   const secret = Deno.env.get('EDGE_SHARED_SECRET') ?? ''
   if (secret.length < 32 || req.headers.get('x-daftar-edge-secret') !== secret) return null
-  return req.headers.get('cf-connecting-ip')
+  // The Worker forwards the address under its own header name (see apps/web/public/_worker.js).
+  return req.headers.get('x-daftar-client-ip')
 }
 
 // Hourly caps on phone sign-in, on top of the per-minute ones. The daily SMS budget is shared by
@@ -1339,8 +1340,15 @@ async function handleAdmin(req: Request, user: Record<string, unknown>, seg: str
     if (error) return err('Service temporarily unavailable', 503)
     if (!target) return err('Not found', 404)
     if (!target.email) return err('This account has no email address', 409, 'NO_EMAIL')
-    if (!target.passwordHash) return err('This account signs in with Google only', 409, 'NO_PASSWORD_LOGIN')
-    if (link.action === 'VERIFICATION_LINK' && target.emailVerified) return err('Email is already verified', 409, 'ALREADY_VERIFIED')
+    if (link.action === 'VERIFICATION_LINK') {
+      // A new registrant has no password until the mailbox owner verifies, so a verification
+      // link does not need one. Verifying sets a password, so a Google-linked row never gets a link.
+      if (target.emailVerified) return err('Email is already verified', 409, 'ALREADY_VERIFIED')
+      if (target.googleId) return err('This account signs in with Google', 409, 'NO_PASSWORD_LOGIN')
+    } else if (!target.passwordHash) {
+      return err(target.googleId ? 'This account signs in with Google only' : 'This account has not set a password yet',
+        409, 'NO_PASSWORD_LOGIN')
+    }
     const result = await link.send(target.id as string, target.email as string)
     await db().from('AdminAuditLog').insert({ adminUserId: user.sub, action: link.action, targetUserId: target.id, result })
     if (result !== 'SENT') return err('Could not send the email', 503)
