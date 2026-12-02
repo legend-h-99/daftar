@@ -4,6 +4,7 @@ import PricingSection from "@/components/pricing/PricingSection";
 import SaleDemo from "./_sale-demo";
 import CurrentMonth from "./_current-month";
 import LandingTracker from "./_tracker";
+import { HeroHeadline, LandingMotion, ProductMarquee, ProfitArrow, Reveal, TypewriterCaption } from "./_motion";
 import {
   FileText,
   Wallet,
@@ -186,9 +187,10 @@ export default function LandingContent() {
   return (
     <main className="landing-page min-h-screen bg-[#f7f8f7] text-[#101914]" dir="rtl" lang="ar">
       <LandingTracker />
+      <LandingMotion />
 
       {/* ── Nav ── */}
-      <header className="sticky top-0 z-20 border-b border-gray-100 bg-white/95 backdrop-blur">
+      <header className="landing-header sticky top-0 z-20 border-b border-gray-100 bg-white/95 backdrop-blur">
         <nav className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5">
           <Logo />
           <div className="flex items-center gap-1 sm:gap-3">
@@ -201,7 +203,7 @@ export default function LandingContent() {
             </a>
             <Link
               href="/login"
-              className="motion-press rounded-2xl bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-800"
+              className="landing-shine motion-press rounded-2xl bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-800"
             >
               ابدأ مجانًا
             </Link>
@@ -216,20 +218,14 @@ export default function LandingContent() {
             للأسر المنتجة والبيع من المنزل في السعودية
           </span>
 
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl">
-            اعرف ربحك
-            <br />
-            <span className="text-brand-700">من جوالك.</span>
-          </h1>
+          <HeroHeadline />
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-700 sm:text-lg">
-            سجّل مبيعاتك ومصاريفك وتكلفة منتجاتك، واعرف ربح مشروعك من مكان واحد — بدون خبرة محاسبية.
-          </p>
+          <TypewriterCaption />
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link
               href="/login"
-              className="motion-press inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-700 px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-brand-800"
+              className="landing-shine motion-press inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-700 px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-brand-800"
             >
               ابدأ مجانًا
               <ArrowLeft className="h-5 w-5" strokeWidth={2.5} />
@@ -258,11 +254,13 @@ export default function LandingContent() {
         </div>
       </section>
 
+      <ProductMarquee />
+
       <SaleDemo />
 
       {/* ── 3. Features as Benefits ── */}
       <section id="features" className="border-t border-gray-100 bg-white">
-        <div className="mx-auto w-full max-w-5xl px-5 py-16 sm:py-20">
+        <Reveal className="mx-auto w-full max-w-5xl px-5 py-16 sm:py-20">
         <div className="mx-auto max-w-xl text-center">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
             كل حساباتك في دفتر واحد
@@ -271,7 +269,7 @@ export default function LandingContent() {
             أربع أدوات تكفي لتدير مشروعك — بلا تعقيد ولا مصطلحات.
           </p>
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="landing-stagger mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {features.map(({ icon: Icon, title, benefit, body }) => (
             <article key={title} className="motion-surface rounded-lg border border-gray-100 bg-[#f7f8f7] p-5">
               <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
@@ -283,20 +281,21 @@ export default function LandingContent() {
             </article>
           ))}
         </div>
-        </div>
+        </Reveal>
       </section>
 
-      <section aria-labelledby="use-cases-title" className="mx-auto max-w-5xl px-5 py-12">
+      <Reveal className="mx-auto max-w-5xl px-5 py-12">
         <h2 id="use-cases-title" className="text-2xl font-extrabold">كيف تستفيد منه في مشروعك؟</h2>
         <p className="mt-2 text-sm text-gray-700">أمثلة توضيحية للاستخدام، وليست شهادات عملاء.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="landing-stagger mt-6 grid gap-4 sm:grid-cols-3">
           {[
             { title: "مشروع معمول", body: "سجّل طلباتك وحدد المدفوع والآجل، ثم تابع المبالغ المتبقية." },
             { title: "مشروع كيك منزلي", body: "أضف مقادير الوصفة وتكلفتها، ثم أصدر فاتورة جاهزة للإرسال." },
             { title: "تموينات صغيرة", body: "سجّل المشتريات والمصاريف، وراجع المنتجات التي بلغت حد إعادة الطلب." },
-          ].map(({ title, body }) => <article key={title} className="rounded-xl border border-gray-200 bg-white p-5"><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm leading-7 text-gray-700">{body}</p></article>)}
+          ].map(({ title, body }) => <article key={title} className="motion-surface rounded-xl border border-gray-200 bg-white p-5"><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm leading-7 text-gray-700">{body}</p></article>)}
         </div>
-      </section>
+        <div className="mt-4 flex items-center gap-3 text-sm font-semibold text-brand-700"><ProfitArrow /><span>سجّل مبيعاتك وتابع نمو ربحك</span></div>
+      </Reveal>
 
       <PricingSection />
 
@@ -306,14 +305,14 @@ export default function LandingContent() {
           <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">
             الأسئلة الشائعة
           </h2>
-          <dl className="mt-10 space-y-6">
+          <div className="landing-stagger mt-10 space-y-3">
             {faqs.map(({ q, a }) => (
-              <div key={q} className="motion-surface rounded-lg border border-gray-100 bg-[#f7f8f7] p-5">
-                <dt className="text-base font-bold text-[#101914]">{q}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-gray-600">{a}</dd>
-              </div>
+              <details key={q} className="motion-surface group rounded-lg border border-gray-100 bg-[#f7f8f7] p-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#101914] [&::-webkit-details-marker]:hidden"><span>{q}</span><span className="faq-chevron text-brand-700" aria-hidden="true">＋</span></summary>
+                <p className="mt-3 text-sm leading-relaxed text-gray-600">{a}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
@@ -329,7 +328,7 @@ export default function LandingContent() {
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/login"
-              className="motion-press inline-flex items-center gap-2 rounded-2xl bg-brand-700 px-7 py-4 text-base font-bold text-white transition-colors hover:bg-brand-800"
+              className="landing-shine motion-press inline-flex items-center gap-2 rounded-2xl bg-brand-700 px-7 py-4 text-base font-bold text-white transition-colors hover:bg-brand-800"
             >
               ابدأ مجانًا
               <ArrowLeft className="h-5 w-5" strokeWidth={2.5} />
