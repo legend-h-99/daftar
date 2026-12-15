@@ -159,12 +159,10 @@ export default function LandingContent() {
         <nav className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5">
           <Logo />
           <div className="flex items-center gap-1 sm:gap-3">
-            <a href="#pricing" className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-gray-600 hover:text-brand-700">المتاح مجانًا</a>
-            <a href="#faq" className="hidden rounded-2xl px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700 sm:inline-block">
+            <Link href="/guides" className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-gray-600 hover:text-brand-700">دليل المشاريع</Link>
+            <a href="#pricing" className="hidden min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-gray-600 hover:text-brand-700 sm:inline-flex">المتاح مجانًا</a>
+            <a href="#faq" className="hidden rounded-2xl px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700 md:inline-block">
               الأسئلة الشائعة
-            </a>
-            <a href="#features" className="hidden rounded-2xl px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700 sm:inline-block">
-              المزايا
             </a>
             <Link
               href="/login"
@@ -322,6 +320,9 @@ export default function LandingContent() {
             دفتر — تطبيق محاسبة للمشاريع الصغيرة · صنع في السعودية، للسعودية.
           </p>
           <nav aria-label="روابط الموقع" className="flex items-center gap-1 text-xs font-semibold text-gray-600">
+            <Link href="/guides" className="inline-flex min-h-11 items-center px-3 hover:text-brand-700">
+              دليل المشاريع
+            </Link>
             <Link href="/privacy" className="inline-flex min-h-11 items-center px-3 hover:text-brand-700">
               إشعار الخصوصية
             </Link>
