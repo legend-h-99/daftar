@@ -22,7 +22,7 @@ interface OtpInputProps {
 }
 
 export function OtpInput({ value, onChange, disabled }: OtpInputProps) {
-  const inputs = useRef<Array<React.ComponentRef<typeof TextInput> | null>>([]);
+  const inputs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]);
   const [focused, setFocused] = useState(-1);
 
   const digits = value.split('').concat(Array(OTP_LENGTH).fill('')).slice(0, OTP_LENGTH);

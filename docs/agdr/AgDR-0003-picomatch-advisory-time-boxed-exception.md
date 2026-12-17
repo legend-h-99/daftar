@@ -63,3 +63,7 @@ Chosen: **ignore `GHSA-fc5q-39xc-vjpf` until 2026-12-17, enforced in CI**, becau
 
 - Ticket: https://github.com/legend-h-99/daftar/issues/79
 - Blocked PR: https://github.com/legend-h-99/daftar/pull/78
+
+## Resolution — 2026-12-17
+
+GitHub withdrew [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) on 2026-11-18 because it was not a security issue. Removed the ignore and its exception record; the expiry checker remains active for future exceptions. No exception was extended.

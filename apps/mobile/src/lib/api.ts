@@ -5,7 +5,7 @@
  * JWT is stored in SecureStore and injected as a Bearer header automatically.
  * On 401 the token is cleared and the app navigates to the auth flow.
  */
-import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import { create, AxiosError, InternalAxiosRequestConfig } from 'axios';
 import * as SecureStore from 'expo-secure-store';
 import { router } from 'expo-router';
 
@@ -13,7 +13,7 @@ const BASE_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3001') + 
 
 export const TOKEN_KEY = 'daftar_jwt';
 
-export const apiClient = axios.create({
+export const apiClient = create({
   baseURL: BASE_URL,
   timeout: 15_000,
   headers: {
