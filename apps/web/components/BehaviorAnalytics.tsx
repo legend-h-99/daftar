@@ -34,7 +34,7 @@ export default function BehaviorAnalytics({ en }: { en: boolean }) {
     </div>
     <p className="mt-2 text-xs leading-6 text-muted-foreground">{en ? "Anonymous browser signals, not verified people. The funnel follows new-account steps in order on one device. Existing customers and other devices can fall outside it. No historical behavior is reconstructed." : "إشارات متصفح مجهولة، وليست أشخاصًا مؤكدين. المسار يتابع خطوات الحساب الجديد بالترتيب على الجهاز نفسه؛ العملاء السابقون والأجهزة الأخرى قد لا يدخلون فيه. لا تُسترجع الزيارات السابقة لتفعيل القياس."}</p>
     {error && <p role="alert" className="mt-3 text-sm text-red-600">{en ? "Could not load behavior" : "تعذر تحميل سلوك العميل"} <button className="min-h-11 underline" onClick={() => setReload(v => v + 1)}>{en ? "Retry" : "إعادة المحاولة"}</button></p>}
-    {!data && !error && <p className="mt-3 text-sm">{en ? "Loading…" : "جاري التحميل…"}</p>}
+    {!data && !error && <p className="mt-3 text-sm">{en ? "Loading…" : "جارٍ التحميل…"}</p>}
     {data && <>
       {!data.startedAt && <p className="mt-3 rounded-lg bg-brand-50 p-3 text-sm text-brand-900">{en ? "No measurement events yet. Numbers start with new visits after activation." : "لا توجد أحداث قياس حتى الآن. تبدأ الأرقام مع الزيارات الجديدة بعد التفعيل."}</p>}
       <ol className="mt-4 space-y-2">{stages.map(([label, value], i) => <li key={label} className="rounded-lg bg-background p-3">

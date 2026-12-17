@@ -30,7 +30,7 @@ export default function InvoiceFileActions({ invoice, business, language, text, 
     setNotice('');
     if (!navigator.share || !navigator.canShare?.({ files: [file] })) {
       downloadInvoicePdf(file);
-      setNotice(en ? 'PDF downloaded. Attach it in WhatsApp and copy the message below.' : 'تم تنزيل PDF. أرفقه في واتساب، ويمكنك نسخ نص الرسالة من الزر أدناه.');
+      setNotice(en ? 'PDF downloaded. Attach it in WhatsApp and copy the message below.' : 'نُزّل ملف PDF. أرفقه في واتساب، وانسخ نص الرسالة بالزر أدناه.');
       return;
     }
     setSharing(true);
@@ -39,7 +39,7 @@ export default function InvoiceFileActions({ invoice, business, language, text, 
       await navigator.share({ files: [file], text, title: en ? `Invoice ${invoice.number}` : `فاتورة رقم ${invoice.number}` });
     } catch (error) {
       if (!(typeof error === 'object' && error !== null && 'name' in error && error.name === 'AbortError')) {
-        setNotice(en ? 'Could not share. Download the PDF and attach it manually.' : 'تعذرت المشاركة. نزّل PDF وأرفقه في واتساب؛ يمكنك نسخ نص الرسالة أدناه.');
+        setNotice(en ? 'Could not share. Download the PDF and attach it manually.' : 'تعذرت المشاركة. نزّل PDF وأرفقه في واتساب؛ انسخ نص الرسالة أدناه.');
       }
     } finally { setSharing(false); }
   }
@@ -56,10 +56,10 @@ export default function InvoiceFileActions({ invoice, business, language, text, 
         <Download className="h-4 w-4 shrink-0" />{en ? 'Download PDF' : 'تنزيل PDF'}
       </button>
       <button type="button" disabled={!file || sharing} onClick={share} className={`${button} bg-green-600 text-white`}>
-        <Share2 className="h-4 w-4 shrink-0" />{sharing ? (en ? 'Sharing…' : 'جاري المشاركة…') : (en ? 'Share PDF + message' : 'مشاركة PDF مع نص')}
+        <Share2 className="h-4 w-4 shrink-0" />{sharing ? (en ? 'Sharing…' : 'جارٍ المشاركة…') : (en ? 'Share PDF + message' : 'مشاركة PDF مع نص')}
       </button>
     </div>
-    {!file && !failed && <p role="status" className="text-sm text-gray-500">{en ? 'Preparing invoice PDF…' : 'جاري تجهيز ملف الفاتورة…'}</p>}
+    {!file && !failed && <p role="status" className="text-sm text-gray-500">{en ? 'Preparing invoice PDF…' : 'جارٍ تجهيز ملف الفاتورة…'}</p>}
     {failed && <div role="alert" className="text-sm text-red-700">
       <p>{en ? 'PDF preparation failed. Retry or use printing.' : 'تعذر تجهيز PDF. أعد المحاولة أو استخدم الطباعة.'}</p>
       <button type="button" onClick={() => setRetry(n => n + 1)} className="min-h-11 underline">{en ? 'Retry' : 'إعادة المحاولة'}</button>

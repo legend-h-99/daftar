@@ -101,7 +101,7 @@ export default function GuidesPage() {
         <div className="mt-12 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 p-8 text-center">
           <p className="text-gray-500">المزيد من المقالات قريبًا...</p>
           <p className="mt-2 text-sm text-gray-400">
-            نعمل على إضافة أدلة لشرائح أخرى: المطاعم، البقالات، الخدمات المنزلية
+            نُعدّ أدلة لأصحاب مشاريع أخرى: المطاعم، البقالات، الخدمات المنزلية
           </p>
         </div>
       </section>
