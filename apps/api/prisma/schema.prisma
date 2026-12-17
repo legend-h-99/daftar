@@ -65,6 +65,7 @@ model Business {
   suppliers         Supplier[]
   purchases         Purchase[]
   stockMovements    StockMovement[]
+  invoiceScanUsage  InvoiceScanUsage[]
 }
 
 model User {
@@ -431,6 +432,17 @@ model ExternalUsageBudget {
   updatedAt DateTime @default(now()) @db.Timestamptz(6)
 
   @@id([key, usageDate])
+}
+
+// Monthly supplier-invoice scan quota per business (20261117180000_invoice_scan_quota.sql).
+model InvoiceScanUsage {
+  businessId String
+  period     String
+  used       Int      @default(0)
+  updatedAt  DateTime @default(now()) @db.Timestamptz(6)
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([businessId, period])
 }
 
 model ProductAnalyticsEvent {
