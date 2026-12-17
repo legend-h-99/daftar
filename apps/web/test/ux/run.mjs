@@ -235,6 +235,10 @@ await scenario('offline navigation serves the cached canonical fallback',{},asyn
   await context.setOffline(true);
   await page.goto(`${base}/guides/`,{waitUntil:'domcontentloaded'});
   await page.getByRole('heading',{name:'أنت غير متصل بالإنترنت'}).waitFor();
+  assert.equal(await page.locator('script[src],link[rel=stylesheet]').count(),0,'Offline fallback must not need external assets');
+  await page.getByRole('button',{name:'إعادة المحاولة'}).click();
+  await page.waitForLoadState('load');
+  await page.getByRole('heading',{name:'أنت غير متصل بالإنترنت'}).waitFor();
  }finally{await context.setOffline(false);}
 });
 
