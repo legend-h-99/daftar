@@ -165,6 +165,27 @@ def changed_price_is_not_overwritten_by_reversal():
     same(float(execute(f'select "purchasePrice" from "Material" where id={literal(ma)}')),99)
 check('purchase reversal cannot overwrite a later manual price edit',changed_price_is_not_overwritten_by_reversal)
 
+# Reproduce the live-account price-change sequence without touching any real tenant.
+def recipe_prices_follow_purchases_and_reversals():
+    c='audit-recost-'+prefix
+    execute(f"insert into \"Business\"(id,name,\"updatedAt\") values({literal(c)},'Recost fixture',now())")
+    first=rpc('create_purchase_with_inventory',c,None,None,None,'MANUAL',None,json.dumps([{'name':'Recost material','unit':'PIECE','quantity':10,'unitPrice':10}]),'recost-first-'+prefix)
+    material=first['items'][0]['materialId']
+    dish=rpc('save_product_with_recipe',c,None,'Recost dish',None,0,60,json.dumps([{'materialId':material,'name':'Recost material','unit':'PIECE','quantityUsed':2,'type':'RAW'}]))
+    sale=rpc('create_invoice_with_inventory',c,None,'UNPAID',None,None,json.dumps([{'productId':dish['id'],'name':'Recost dish','quantity':3,'unitPrice':50}]),'recost-sale-'+prefix)
+    same(rpc('dashboard_summary',c)['costOfGoodsSold'],60)
+    second=rpc('create_purchase_with_inventory',c,None,None,None,'MANUAL',None,json.dumps([{'materialId':material,'name':'Recost material','unit':'PIECE','quantity':5,'unitPrice':12}]),'recost-second-'+prefix)
+    costs=json.loads(execute(f'select jsonb_build_array("totalCost","sellingPrice") from "Product" where id={literal(dish["id"])}'))
+    same(costs,[24,60])
+    same(rpc('dashboard_summary',c)['costOfGoodsSold'],60)
+    same(float(execute(f'select "unitPrice" from "RecipeItem" where "productId"={literal(dish["id"])}')),12)
+    same(rpc('void_purchase_with_inventory',c,second['id']),True)
+    same(json.loads(execute(f'select jsonb_build_array("totalCost","sellingPrice") from "Product" where id={literal(dish["id"])}')),[20,50])
+    same(rpc('dashboard_summary',c)['costOfGoodsSold'],60)
+    same(float(execute(f'select "stockQty" from "Material" where id={literal(material)}')),4)
+    same(float(execute(f'select "unitPrice" from "Material" where id={literal(mb)}')),2)
+check('recipe recost follows purchases and reversals without rewriting historical COGS or other tenants',recipe_prices_follow_purchases_and_reversals)
+
 output=Path(os.environ.get('AUDIT_RESULTS_PATH','audit-db-results.json'))
 output.write_text(json.dumps({'scope':'Disposable local PostgreSQL; synthetic records only; no production access','tests':results},indent=2))
 print(f'{len(results)} database checks passed')

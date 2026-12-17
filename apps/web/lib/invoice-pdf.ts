@@ -1,5 +1,5 @@
 import type { Business, Invoice } from './types';
-import { formatDate, formatSAR } from './format';
+import { formatDate, parseApiDate, formatSAR } from './format';
 import { zatcaQrPayload } from './zatca';
 
 // Render Arabic with the browser's loaded font, without uploading invoice data.
@@ -67,7 +67,7 @@ export async function createInvoicePdf(invoice: Invoice, business: Business, lan
     if (invoice.notes) block(invoice.notes, 'font-size:14px;background:#f8fafc;padding:12px;');
     if (business.vatEnabled && business.vatNumber) {
       const qr = document.createElement('canvas');
-      await QRCode.toCanvas(qr, zatcaQrPayload({sellerName:business.name,vatNumber:business.vatNumber,timestamp:new Date(invoice.issueDate ?? invoice.createdAt ?? Date.now()).toISOString(),total:invoice.total,vatAmount:invoice.vatAmount}), {width:144,margin:1,errorCorrectionLevel:'M'});
+      await QRCode.toCanvas(qr, zatcaQrPayload({sellerName:business.name,vatNumber:business.vatNumber,timestamp:parseApiDate(invoice.issueDate ?? invoice.createdAt ?? Date.now()).toISOString(),total:invoice.total,vatAmount:invoice.vatAmount}), {width:144,margin:1,errorCorrectionLevel:'M'});
       const qrBlock = block(undefined, 'display:flex;justify-content:center;padding-top:16px;'); qrBlock.append(qr);
     }
     document.body.append(host);
