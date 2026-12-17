@@ -1,7 +1,9 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createElement, useState, type ReactNode } from "react";
+import { createElement, useEffect, useState, type ReactNode } from "react";
+
+import { BUSINESS_DATA_CHANGED } from "./data-events";
 
 // Keep the provider compatible when the workspace resolves more than one
 // @types/react version during the Cloudflare build.
@@ -21,5 +23,11 @@ export function QueryProvider({ children }: { children: ReactNode }): any {
         },
       }),
   );
+  useEffect(() => {
+    const refresh = () => { void client.invalidateQueries({ queryKey: ["month-resource"] }); };
+    window.addEventListener(BUSINESS_DATA_CHANGED, refresh);
+    return () => window.removeEventListener(BUSINESS_DATA_CHANGED, refresh);
+  }, [client]);
+
   return createElement(CompatibleQueryClientProvider, { client }, children) as unknown as ReactNode;
 }
