@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LandingContent from "./landing/_content";
 import AuthRedirect from "./_auth-redirect";
+import { FAQPageJsonLd, SoftwareApplicationJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "دفتر — تطبيق محاسبة للمشاريع الصغيرة | Daftar",
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
 export default function RootPage() {
   return (
     <>
+      <FAQPageJsonLd />
+      <SoftwareApplicationJsonLd />
       <AuthRedirect />
       <LandingContent />
     </>

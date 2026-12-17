@@ -72,7 +72,7 @@ describe("لوحة إدارة المنصة", () => {
     expect(apiPost).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "اضغط مرة ثانية للإرسال" }));
     await waitFor(() => expect(apiPost).toHaveBeenCalledWith("/admin/users/user-target/password-reset", {}));
-    expect(await screen.findByText("تم إرسال الرابط إلى customer@example.invalid")).toBeInTheDocument();
+    expect(await screen.findByText("أُرسل الرابط إلى customer@example.invalid")).toBeInTheDocument();
   });
 
   it("يعرض سبب رفض الإرسال", async () => {

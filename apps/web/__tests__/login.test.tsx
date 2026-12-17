@@ -100,7 +100,7 @@ describe("صفحة تسجيل الدخول بدون رقم الجوال", () => 
     // The owner chooses the password after confirming the email, so none is asked for here.
     expect(screen.queryByLabelText("كلمة المرور")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "إنشاء الحساب" }));
-    expect(await screen.findByText("تم التسجيل بنجاح!")).toBeInTheDocument();
+    expect(await screen.findByText("اكتمل التسجيل!")).toBeInTheDocument();
     expect(mockFetch).toHaveBeenCalledWith(
       "http://localhost:3001/api/auth/email/register",
       expect.objectContaining({

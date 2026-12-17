@@ -105,7 +105,7 @@ export default function ReportsPage() {
 
       <div aria-live="polite">
         {loading && (
-          <div role="status" aria-label={en ? "Loading report" : "جاري تحميل التقرير"} className="flex flex-col gap-3">
+          <div role="status" aria-label={en ? "Loading report" : "جارٍ تحميل التقرير"} className="flex flex-col gap-3">
             <Skeleton className="h-28 rounded-2xl" />
             <Skeleton className="h-44 rounded-2xl" />
             <Skeleton className="h-40 rounded-2xl" />

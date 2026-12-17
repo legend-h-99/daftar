@@ -94,8 +94,8 @@ function VerifyEmailContent() {
           {status === "success" && (
             <>
               <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-green-500" />
-              <h1 className="text-xl font-extrabold text-foreground">تم تأكيد البريد الإلكتروني!</h1>
-              <p className="mt-2 text-sm text-muted-foreground">جاري تحويلك إلى حسابك...</p>
+              <h1 className="text-xl font-extrabold text-foreground">تأكّد البريد الإلكتروني!</h1>
+              <p className="mt-2 text-sm text-muted-foreground">جارٍ تحويلك إلى حسابك...</p>
             </>
           )}
 

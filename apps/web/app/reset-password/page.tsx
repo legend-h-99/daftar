@@ -95,10 +95,10 @@ function ResetPasswordContent() {
           <div className="text-center">
             <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-green-500" />
             <h1 className="text-xl font-extrabold text-foreground">
-              {language === "ar" ? "تم تغيير كلمة المرور!" : "Password changed!"}
+              {language === "ar" ? "تغيّرت كلمة المرور!" : "Password changed!"}
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              {language === "ar" ? "جاري تحويلك إلى حسابك..." : "Taking you to your account..."}
+              {language === "ar" ? "جارٍ تحويلك إلى حسابك..." : "Taking you to your account..."}
             </p>
           </div>
         ) : (
@@ -154,7 +154,7 @@ function ResetPasswordContent() {
                 className="motion-press mt-1 w-full rounded-2xl bg-brand-700 py-3.5 text-sm font-bold text-white transition-all active:scale-[0.98] active:bg-brand-800 disabled:opacity-60"
               >
                 {loading
-                  ? (language === "ar" ? "جاري الحفظ..." : "Saving...")
+                  ? (language === "ar" ? "جارٍ الحفظ..." : "Saving...")
                   : (language === "ar" ? "حفظ كلمة المرور" : "Save password")}
               </button>
             </form>
