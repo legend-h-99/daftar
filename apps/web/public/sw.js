@@ -1,5 +1,7 @@
-const CACHE = "daftar-v1";
-const OFFLINE_URL = "/offline";
+const CACHE = "daftar-v2";
+// Cache the canonical URL: a redirected response cannot fulfill a document
+// navigation whose redirect mode is manual when the network is unavailable.
+const OFFLINE_URL = "/offline/";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(

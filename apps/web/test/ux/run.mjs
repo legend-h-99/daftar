@@ -52,6 +52,13 @@ async function fixtures(context, failures=false){
  return ()=>{fail=false};
 }
 for(const width of [320,390,768,1440]){
+ await scenario(`landing responsive ${width}px`,{viewport:{width,height:900}},async page=>{
+  await page.goto(`${base}/`,{waitUntil:'networkidle'});
+  await page.getByRole('heading',{level:1,name:/اعرف ربحك/}).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Landing horizontal overflow');
+  await page.locator('summary').click();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Expanded pricing horizontal overflow');
+ });
  await scenario(`login responsive ${width}px`,{viewport:{width,height:900}},async page=>{
   await login(page);assert.equal(await page.getByLabel('البريد الإلكتروني',{exact:true}).count(),emailEnabled ? 1 : 0);
   assert.equal(await page.getByLabel('الدخول أو التسجيل برقم الجوال',{exact:true}).count(),phoneEnabled ? 1 : 0);
@@ -218,6 +225,19 @@ await scenario('Arabic multipage invoice printing preserves amounts and long nam
  assert(shared.text.includes('77')&&shared.text.includes('8,625'),'Message must contain invoice number and total');
 
 });
+
+await scenario('offline navigation serves the cached canonical fallback',{},async (page,context)=>{
+ await page.goto(`${base}/`,{waitUntil:'networkidle'});
+ await page.evaluate(()=>navigator.serviceWorker.ready);
+ await page.reload({waitUntil:'networkidle'});
+ await page.waitForFunction(()=>navigator.serviceWorker.controller);
+ try{
+  await context.setOffline(true);
+  await page.goto(`${base}/guides/`,{waitUntil:'domcontentloaded'});
+  await page.getByRole('heading',{name:'أنت غير متصل بالإنترنت'}).waitFor();
+ }finally{await context.setOffline(false);}
+});
+
 await browser.close();
 await writeFile(path.join(out,'results.json'),JSON.stringify({base,runAt:new Date().toISOString(),scope:'Browser UI only; application API calls intercepted with synthetic responses; no production records created',results},null,2));
 console.log(`${results.filter(r=>r.status==='PASS').length}/${results.length} passed; output: ${out}`);
