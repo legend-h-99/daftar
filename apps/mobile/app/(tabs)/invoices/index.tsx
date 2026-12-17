@@ -34,7 +34,7 @@ import { formatSAR, formatDate } from '../../../src/lib/format';
 
 type FilterTab = 'ALL' | InvoiceStatus;
 
-const TABS: Array<{ key: FilterTab; label: string }> = [
+const TABS: { key: FilterTab; label: string }[] = [
   { key: 'ALL', label: 'الكل' },
   { key: 'UNPAID', label: 'غير مدفوعة' },
   { key: 'PAID', label: 'مدفوعة' },
