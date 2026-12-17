@@ -60,16 +60,16 @@ function VerifyEmailContent() {
           {status === "loading" && (
             <>
               <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin text-primary" />
-              <h1 className="text-lg font-bold text-foreground">جاري التحقق...</h1>
-              <p className="mt-2 text-sm text-muted-foreground">يرجى الانتظار</p>
+              <h1 className="text-lg font-bold text-foreground">جارٍ التحقق...</h1>
+              <p className="mt-2 text-sm text-muted-foreground">انتظر قليلًا</p>
             </>
           )}
 
           {status === "success" && (
             <>
               <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-green-500" />
-              <h1 className="text-xl font-extrabold text-foreground">تم تأكيد البريد الإلكتروني!</h1>
-              <p className="mt-2 text-sm text-muted-foreground">جاري تحويلك إلى حسابك...</p>
+              <h1 className="text-xl font-extrabold text-foreground">تأكّد البريد الإلكتروني!</h1>
+              <p className="mt-2 text-sm text-muted-foreground">جارٍ تحويلك إلى حسابك...</p>
             </>
           )}
 

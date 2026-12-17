@@ -218,7 +218,7 @@ export default function PurchaseForm({
         disabled={saving}
         className="motion-press w-full rounded-2xl bg-brand-700 py-3.5 text-base font-bold text-white active:bg-brand-800 disabled:opacity-60"
       >
-        {saving ? (en ? "Saving..." : "جاري الحفظ...") : (en ? "Save and update stock" : "حفظ وتحديث المخزون")}
+        {saving ? (en ? "Saving..." : "جارٍ الحفظ...") : (en ? "Save and update stock" : "حفظ وتحديث المخزون")}
       </button>
     </form>
   );

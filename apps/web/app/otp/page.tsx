@@ -240,7 +240,7 @@ export default function OtpPage() {
             disabled={code.length !== codeLength || loading}
             className="motion-press w-full rounded-2xl bg-brand-700 py-3.5 text-base font-bold text-white transition-all active:scale-[0.98] active:bg-brand-800 disabled:opacity-50"
           >
-            {loading ? (ar ? "جاري التأكيد..." : "Verifying...") : (ar ? "تأكيد الرمز" : "Verify code")}
+            {loading ? (ar ? "جارٍ التأكيد..." : "Verifying...") : (ar ? "تأكيد الرمز" : "Verify code")}
           </button>
         </form>
 
@@ -258,7 +258,7 @@ export default function OtpPage() {
               disabled={resending}
               className="animate-scale-in min-h-11 text-sm font-bold text-primary underline underline-offset-2 disabled:opacity-60"
             >
-              {resending ? (ar ? "جاري الإرسال..." : "Sending...") : (ar ? "أعد إرسال الرمز" : "Resend code")}
+              {resending ? (ar ? "جارٍ الإرسال..." : "Sending...") : (ar ? "أعد إرسال الرمز" : "Resend code")}
             </button>
           )}
         </div>

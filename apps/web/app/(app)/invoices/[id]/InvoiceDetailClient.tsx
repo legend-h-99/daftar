@@ -271,7 +271,7 @@ export default function InvoiceDetailClient({ invoiceId }: { invoiceId: string }
           >
             <CheckCircle2 className="h-5 w-5" />
             {updating
-              ? (en ? "Updating..." : "جاري التحديث...")
+              ? (en ? "Updating..." : "جارٍ التحديث...")
               : (en ? "Mark as fully paid" : 'تحديد كـ"مدفوعة" كاملاً')}
           </button>
 
@@ -308,7 +308,7 @@ export default function InvoiceDetailClient({ invoiceId }: { invoiceId: string }
                 className="w-full rounded-2xl bg-brand-700 py-3 text-sm font-bold text-white active:bg-brand-800 disabled:opacity-60"
               >
                 {savingPartial
-                  ? (en ? "Saving..." : "جاري الحفظ...")
+                  ? (en ? "Saving..." : "جارٍ الحفظ...")
                   : (en ? "Save partial payment" : "حفظ الدفع الجزئي")}
               </button>
             </div>
