@@ -175,8 +175,8 @@ export default function LandingContent() {
       </header>
 
       {/* ── 1. Hero ── */}
-      <section className="mx-auto grid w-full max-w-5xl items-center gap-8 px-5 pb-10 pt-6 sm:gap-12 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.9fr]">
-        <div className="animate-fade-up">
+      <section className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 px-5 pb-10 pt-6 sm:gap-12 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.9fr]">
+        <div className="min-w-0 animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-1.5 text-xs font-semibold text-brand-700">
             للأسر المنتجة والبيع من المنزل في السعودية
           </span>
@@ -217,7 +217,7 @@ export default function LandingContent() {
           </ul>
         </div>
 
-        <div className="animate-fade-up [animation-delay:120ms]">
+        <div className="min-w-0 animate-fade-up [animation-delay:120ms]">
           <LedgerPreview />
           <p className="mt-3 text-center text-xs font-semibold text-gray-600">بيانات توضيحية، لا تمثل حسابًا حقيقيًا</p>
         </div>

@@ -34,11 +34,6 @@ export function SoftwareApplicationJsonLd() {
       price: "0",
       priceCurrency: "SAR",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      ratingCount: "50",
-    },
     description:
       "تطبيق محاسبة عربي مبسّط للأسر المنتجة والمشاريع الصغيرة في السعودية. تابع مبيعاتك ومصاريفك وفواتيرك وأرباحك من مكان واحد.",
     inLanguage: ["ar", "en"],

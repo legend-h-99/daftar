@@ -31,3 +31,15 @@ test('the locked dependency graph has no image-size, query-string or decode-uri-
     assert.doesNotMatch(lock, new RegExp(`^\\s*'?/?${name}@`, 'm'), name);
   }
 });
+
+const expo = createRequire(mobile.resolve('expo/package.json'));
+
+test('Xcode still creates unique 24-character project IDs with CommonJS uuid', () => {
+  const plugins = createRequire(expo.resolve('@expo/config-plugins/package.json'));
+  const xcode = plugins('xcode');
+  const project = xcode.project('test.pbxproj');
+  project.hash = { project: { objects: {} } };
+  const ids = Array.from({ length: 100 }, () => project.generateUuid());
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) assert.match(id, /^[A-F0-9]{24}$/);
+});

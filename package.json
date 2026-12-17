@@ -19,31 +19,28 @@
   "pnpm": {
     "overrides": {
       "multer": "2.5.0",
-      "ws@8": "8.23.0",
-      "ws@7": "7.5.14",
-      "cross-spawn@7": "7.1.1",
       "eslint-plugin-react-hooks>zod-validation-error": "^4.0.0",
       "next>sharp": "0.35.5",
-      "postcss@8": "8.5.18",
+      "postcss@8": "8.5.35",
       "fast-uri@3": "3.1.9",
       "brace-expansion@5": "5.0.12",
       "webpack@5": "5.104.1",
       "@sentry/bundler-plugin-core>glob": "14.0.2",
-      "glob@14>minimatch": "11.0.7",
+      "glob@14>minimatch": "11.0.13",
       "@sentry/bundler-plugins>glob": "14.0.2",
       "lodash@4": "4.18.0",
       "proxy-addr@2": "2.0.8",
       "shell-quote@1": "1.11.0",
       "body-parser@1": "1.20.9",
-      "glob@10": "10.5.0",
-      "brace-expansion@1": "1.1.20",
-      "brace-expansion@2": "2.1.6",
+      "glob@10": "14.0.9",
+      "brace-expansion@1": "1.1.21",
+      "brace-expansion@2": "2.1.7",
       "undici@6": "6.29.1",
       "undici@7": "7.30.1",
       "js-yaml@3": "3.15.2",
       "js-yaml@4": "4.3.2",
       "nanoid@3": "3.3.18",
-      "tar@7": "7.5.21",
+      "tar@7": "8.1.9",
       "browserslist@4": "4.28.7",
       "@xmldom/xmldom@0.8": "0.8.15",
       "@xmldom/xmldom@0.9": "0.9.12",
@@ -51,10 +48,37 @@
       "source-map-js@1": "1.2.2",
       "compression@1": "1.8.2",
       "follow-redirects@1": "1.16.2",
-      "node-forge@1": "1.4.1",
+      "node-forge@1": "1.4.5",
       "qs@6": "6.16.1",
       "metro>image-size": "2.0.3",
-      "query-string>decode-uri-component": "0.5.1"
+      "query-string>decode-uri-component": "0.5.1",
+      "cross-spawn@7": "7.1.2",
+      "ws@6": "6.2.7",
+      "ws@7": "7.5.14",
+      "ws@8": "8.23.3",
+      "semver@6": "6.3.2",
+      "semver@7": "7.8.6",
+      "terser@5": "5.51.4",
+      "xcode>uuid": "11.1.1",
+      "@expo/cli>minimatch": "11.0.13",
+      "chromium-edge-launcher>rimraf": "-",
+      "@react-native/codegen>glob": "14.0.9",
+      "react-native>glob": "14.0.9",
+      "test-exclude@6": "7.0.2",
+      "minimatch@9": "11.0.13",
+      "minimatch@10": "11.0.13"
+    },
+    "packageExtensions": {
+      "@expo/vector-icons@14.1.0": {
+        "peerDependencies": {
+          "@types/react": "*"
+        },
+        "peerDependenciesMeta": {
+          "@types/react": {
+            "optional": true
+          }
+        }
+      }
     }
   },
   "devDependencies": {
