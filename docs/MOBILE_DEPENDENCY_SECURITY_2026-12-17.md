@@ -10,6 +10,7 @@ The Expo 53 / React Native 0.79 application remains on its existing SDK. The pro
 - Resolve Xcode's `uuid` to 11.1.1, retaining CommonJS support. Test actual Xcode project ID generation.
 - Patch `chromium-edge-launcher` 0.2.0 to use Node's `fs.rm` for literal profile-directory cleanup and remove its obsolete `rimraf` dependency. The latest launcher is ESM, while this React Native middleware requires CommonJS. Test that cleanup removes only the owned literal directory and preserves a user-supplied profile.
 - Remove the `picomatch` ignore and exception record. [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) was withdrawn on 2026-11-18 because it was not a security issue. Keep the exception validation workflow active.
+- Declare the missing optional `@types/react` peer for `@expo/vector-icons` 14.1.0. This binds its declarations to the mobile app’s React 19.0 types instead of whichever React types pnpm hoists for the web workspace. The clean Linux CI install exposed this mismatch after the audit gate passed.
 - Clear the existing eight mobile ESLint warnings: unused imports, duplicate imports, array type notation, and the Axios factory import.
 
 ## Validation
