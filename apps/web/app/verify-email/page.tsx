@@ -85,7 +85,7 @@ function VerifyEmailContent() {
                   disabled={status === "submitting"}
                   className="w-full rounded-2xl bg-primary py-3 text-sm font-bold text-primary-foreground disabled:opacity-60"
                 >
-                  {status === "submitting" ? "جاري التفعيل..." : "تفعيل الحساب"}
+                  {status === "submitting" ? "جارٍ التفعيل..." : "تفعيل الحساب"}
                 </button>
               </form>
             </>
@@ -94,8 +94,8 @@ function VerifyEmailContent() {
           {status === "success" && (
             <>
               <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-green-500" />
-              <h1 className="text-xl font-extrabold text-foreground">تم تأكيد البريد الإلكتروني!</h1>
-              <p className="mt-2 text-sm text-muted-foreground">جاري تحويلك إلى حسابك...</p>
+              <h1 className="text-xl font-extrabold text-foreground">تأكّد البريد الإلكتروني!</h1>
+              <p className="mt-2 text-sm text-muted-foreground">جارٍ تحويلك إلى حسابك...</p>
             </>
           )}
 

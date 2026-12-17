@@ -223,7 +223,7 @@ export default function NewInvoicePage() {
           disabled={saving}
           className="w-full rounded-2xl bg-brand-700 py-3.5 text-base font-bold text-white transition active:bg-brand-800 disabled:opacity-60"
         >
-            {saving ? (en ? "Saving..." : "جاري الحفظ...") : (en ? "Save invoice" : "حفظ الفاتورة")}
+            {saving ? (en ? "Saving..." : "جارٍ الحفظ...") : (en ? "Save invoice" : "حفظ الفاتورة")}
         </button>
       </form>
     </div>

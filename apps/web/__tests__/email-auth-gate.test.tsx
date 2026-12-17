@@ -29,7 +29,7 @@ describe("verification link does not activate a password by itself", () => {
     await user.type(screen.getByLabelText("كلمة المرور الجديدة"), "owner-chosen-pass");
     await user.click(screen.getByRole("button", { name: "تفعيل الحساب" }));
     expect(apiPost).toHaveBeenCalledWith("/auth/email/verify", { token: "test-token", password: "owner-chosen-pass" });
-    expect(await screen.findByText("تم تأكيد البريد الإلكتروني!")).toBeInTheDocument();
+    expect(await screen.findByText("تأكّد البريد الإلكتروني!")).toBeInTheDocument();
   });
 });
 

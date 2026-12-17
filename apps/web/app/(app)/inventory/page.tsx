@@ -152,7 +152,7 @@ export default function InventoryPage() {
           />
           <span className="text-sm font-semibold text-green-800">
             {language === "ar"
-              ? "تم حفظ فاتورة الشراء وتحديث كميات المخزون مباشرة"
+              ? "حُفظت فاتورة الشراء وحُدّثت كميات المخزون"
               : "Purchase saved and stock quantities updated."}
           </span>
         </div>

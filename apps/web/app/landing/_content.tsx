@@ -4,6 +4,7 @@ import PricingSection from "@/components/pricing/PricingSection";
 import SaleDemo from "./_sale-demo";
 import CurrentMonth from "./_current-month";
 import LandingTracker from "./_tracker";
+import { faqs } from "./_faq-data";
 import {
   FileText,
   Wallet,
@@ -20,8 +21,8 @@ const features: { icon: LucideIcon; title: string; benefit: string; body: string
   {
     icon: FileText,
     title: "فواتير من الجوال",
-    benefit: "لا تضيع وقتك في الورقة",
-    body: "أصدر فاتورة باسم المحل والزبون، صدّرها PDF عربي، وشاركها عبر واتساب من جوالك.",
+    benefit: "لا تُضع وقتك في الفواتير الورقية",
+    body: "أصدر فاتورة عربية باسم المحل والزبون، واحفظها بصيغة PDF، وأرسلها بواتساب من جوالك.",
   },
   {
     icon: Wallet,
@@ -32,51 +33,17 @@ const features: { icon: LucideIcon; title: string; benefit: string; body: string
   {
     icon: Package,
     title: "مخزون ووصفات",
-    benefit: "تعرف متى تعيد الطلب",
-    body: "منتجات بوصفات دقيقة. الدفتر يحتسب تكلفة الإنتاج، ويُنبّهك عند بلوغ حد إعادة الطلب الذي تحدده لكل صنف.",
+    benefit: "اعرف متى تعيد الطلب",
+    body: "سجّل مقادير وصفاتك. يحسب دفتر تكلفة الإنتاج، ويُنبّهك إذا بلغ المخزون حد إعادة الطلب الذي تحدده لكل صنف.",
   },
   {
     icon: BarChart3,
     title: "نتيجة مشروعك بوضوح",
     benefit: "قرّر بثقة في نهاية الشهر",
-    body: "تقرير للمبيعات وتكلفة المخزون المباع والمصاريف التي سجلتها. اكتمال البيانات يحدد دقة النتيجة.",
+    body: "تقرير للمبيعات وتكلفة المخزون المباع والمصاريف التي سجلتها. تكون النتيجة أدق كلما أكملت بياناتك.",
   },
 ];
 
-const faqs: { q: string; a: string }[] = [
-  {
-    q: "ما هو تطبيق دفتر؟",
-    a: "دفتر تطبيق محاسبة عربي مبسّط للمشاريع الصغيرة والأسر المنتجة في السعودية. يتيح تتبع المبيعات والمصاريف والفواتير والمخزون من مكان واحد — بلا مصطلحات محاسبية.",
-  },
-  {
-    q: "هل دفتر مجاني؟",
-    a: "الوظائف الحالية متاحة مجانًا، ولا تحتاج بطاقة ائتمانية. أي باقات مدفوعة مستقبلية ستُعلن مع حدودها وسياسة انتقال واضحة قبل تطبيقها.",
-  },
-  {
-    q: "هل يحتاج استخدامه تدريبًا أو خبرة محاسبية؟",
-    a: "لا. دفتر مصمّم لأصحاب المشاريع الصغيرة بلا خلفية محاسبية. الواجهة بلغة السوق اليومية — إذا عرفت تبيع، تقدر تستخدمه.",
-  },
-  {
-    q: "هل يعمل على الجوال؟",
-    a: "نعم. دفتر تطبيق ويب تقدر تضيفه لشاشتك الرئيسية مثل أي تطبيق. مشاركة الفاتورة عبر واتساب تعمل من واجهة المشاركة في الجوال؛ وعلى الكمبيوتر تنزّل ملف PDF وترفقه يدويًا.",
-  },
-  {
-    q: "كيف يختلف دفتر عن QuickBooks أو برامج المحاسبة الأخرى؟",
-    a: "برامج المحاسبة الكبيرة مصمّمة لمحاسبين في شركات كبيرة. دفتر مصمّم للأسر المنتجة والبيع من المنزل — واجهة بسيطة، عربي كامل، يشتغل من الجوال مباشرة.",
-  },
-  {
-    q: "هل بياناتي آمنة؟",
-    a: "تُحفظ بيانات حسابك وسجلاتك لتشغيل الحساب وعرض التقارير. تعالج خدمات الاستضافة وتسجيل الدخول هذه البيانات بقدر ما يلزم. حذف الحساب حاليًا بطلب عبر البريد وتُراجع الطلبات يدويًا. يرسل التطبيق أحداث استخدام عامة مجهولة يمكن إيقافها من إشعار الخصوصية، وتفاصيل البيانات ومزودي الخدمة فيه.",
-  },
-  {
-    q: "هل الفاتورة معتمدة لدى هيئة الزكاة والضريبة والجمارك؟",
-    a: "الفاتورة تحمل رمز QR بالحقول الأساسية لمتطلبات المرحلة الأولى من الفوترة الإلكترونية. هذا لا يعني اعتمادًا رسميًا لنشاطك؛ التزامك بالمتطلبات يتوقف على حالتك الضريبية، فراجعها مع مختص.",
-  },
-  {
-    q: "هل يدعم دفتر اللغة الإنجليزية؟",
-    a: "يمكن التبديل بين العربية والإنجليزية من داخل التطبيق في أي وقت.",
-  },
-];
 
 /* ─── Atoms ─────────────────────────────────────────────────────────────────── */
 
@@ -192,12 +159,10 @@ export default function LandingContent() {
         <nav className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5">
           <Logo />
           <div className="flex items-center gap-1 sm:gap-3">
-            <a href="#pricing" className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-gray-600 hover:text-brand-700">المتاح مجانًا</a>
-            <a href="#faq" className="hidden rounded-2xl px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700 sm:inline-block">
+            <Link href="/guides" className="inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-gray-600 hover:text-brand-700">دليل المشاريع</Link>
+            <a href="#pricing" className="hidden min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-gray-600 hover:text-brand-700 sm:inline-flex">المتاح مجانًا</a>
+            <a href="#faq" className="hidden rounded-2xl px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700 md:inline-block">
               الأسئلة الشائعة
-            </a>
-            <a href="#features" className="hidden rounded-2xl px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700 sm:inline-block">
-              المزايا
             </a>
             <Link
               href="/login"
@@ -223,7 +188,7 @@ export default function LandingContent() {
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-700 sm:text-lg">
-            سجّل مبيعاتك ومصاريفك وتكلفة منتجاتك، واعرف ربح مشروعك من مكان واحد — بدون خبرة محاسبية.
+            سجّل مبيعاتك ومصاريفك وتكلفة منتجاتك في دفتر واحد، واعرف ربح مشروعك بلا خبرة محاسبية.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -268,7 +233,7 @@ export default function LandingContent() {
             كل حساباتك في دفتر واحد
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
-            أربع أدوات تكفي لتدير مشروعك — بلا تعقيد ولا مصطلحات.
+            أربع أدوات تعينك على إدارة حسابات مشروعك بلا تعقيد.
           </p>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -321,10 +286,10 @@ export default function LandingContent() {
       <section className="border-t border-gray-100 bg-white">
         <div className="mx-auto w-full max-w-3xl px-5 py-24 text-center">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            ابدأ تتابع حساباتك اليوم
+            تابع حساباتك من اليوم
           </h2>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-gray-600 sm:text-base">
-            سجّل مبيعات مشروعك المنزلي وتكاليفه، وراجع نتيجته الشهرية بناءً على بياناتك.
+            سجّل مبيعات مشروعك المنزلي وتكاليفه، واعرف ربحه كل شهر بحسب ما تسجّله.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
@@ -342,7 +307,7 @@ export default function LandingContent() {
             </a>
           </div>
           <p className="mt-5 text-xs text-gray-600">
-            دفتر مجاني للبدء، ومصمم عربيًا للمشاريع الصغيرة في السعودية.
+            ابدأ مع دفتر مجانًا؛ تطبيق عربي لأصحاب المشاريع الصغيرة في السعودية.
           </p>
         </div>
       </section>
@@ -355,6 +320,9 @@ export default function LandingContent() {
             دفتر — تطبيق محاسبة للمشاريع الصغيرة · صنع في السعودية، للسعودية.
           </p>
           <nav aria-label="روابط الموقع" className="flex items-center gap-1 text-xs font-semibold text-gray-600">
+            <Link href="/guides" className="inline-flex min-h-11 items-center px-3 hover:text-brand-700">
+              دليل المشاريع
+            </Link>
             <Link href="/privacy" className="inline-flex min-h-11 items-center px-3 hover:text-brand-700">
               إشعار الخصوصية
             </Link>

@@ -91,7 +91,7 @@ export default function DashboardPage() {
 
         {/* Skeleton */}
         {loading && (
-          <div role="status" aria-label={language === "ar" ? "جاري تحميل البيانات" : "Loading data"} className="flex flex-col gap-3">
+          <div role="status" aria-label={language === "ar" ? "جارٍ تحميل البيانات" : "Loading data"} className="flex flex-col gap-3">
             <Skeleton className="h-24 rounded-2xl" />
             <div className="flex gap-3">
               <Skeleton className="h-24 flex-1 rounded-2xl" />
