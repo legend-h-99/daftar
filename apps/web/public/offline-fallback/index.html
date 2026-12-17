@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#6d28d9">
+  <title>انقطع الاتصال — دفتر</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f9fafb; color: #111827; font-family: system-ui, sans-serif; text-align: center; padding: 24px; }
+    main { width: 100%; max-width: 360px; }
+    .logo { width: 64px; height: 64px; margin: 0 auto 24px; display: grid; place-items: center; border-radius: 16px; background: #6d28d9; color: white; font-size: 32px; font-weight: 800; }
+    h1 { margin: 0 0 12px; font-size: 22px; line-height: 1.6; }
+    p { margin: 0 0 24px; color: #4b5563; line-height: 1.8; }
+    button { min-height: 48px; padding: 12px 24px; border: 0; border-radius: 12px; background: #6d28d9; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #a78bfa; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">د</div>
+    <h1>أنت غير متصل بالإنترنت</h1>
+    <p>تحقق من اتصالك وحاول مجددًا</p>
+    <button type="button" onclick="window.location.reload()">إعادة المحاولة</button>
+  </main>
+</body>
+</html>

@@ -7,8 +7,7 @@
 import 'react-native-gesture-handler';
 import React, { useEffect } from 'react';
 import { I18nManager } from 'react-native';
-import { Stack } from 'expo-router';
-import { SplashScreen } from 'expo-router';
+import { Stack, SplashScreen } from 'expo-router';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import {
