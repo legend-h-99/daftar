@@ -403,9 +403,9 @@ model TokenBlacklist {
 }
 
 model FundingEntry {
-  id         String   @id @default(dbgenerated("gen_random_uuid()::text"))
+  id         String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   businessId String
-  business   Business @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Restrict, onUpdate: NoAction)
   requestId  String   @db.Uuid
   kind       String
   amount     Decimal  @db.Decimal(14, 2)
@@ -414,7 +414,7 @@ model FundingEntry {
   createdAt  DateTime @default(now()) @db.Timestamptz
 
   @@unique([businessId, requestId])
-  @@index([businessId, date])
+  @@index([businessId, date], map: "FundingEntry_business_date_idx")
 }
 
 model AdminAuditLog {
