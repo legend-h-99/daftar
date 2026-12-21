@@ -6,7 +6,7 @@ import { CheckCircle2, Trash2, ArrowRight, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { apiGet, apiPatch, apiDelete, ApiError } from "@/lib/api";
 import { fieldClass } from "@/components/ui/form-field";
-import { formatSAR, formatDate, normalizeSaudiPhone } from "@/lib/format";
+import { formatSAR, formatDate, parseApiDate, normalizeSaudiPhone } from "@/lib/format";
 import { Invoice } from "@/lib/types";
 import { useBusiness } from "@/lib/business-context";
 import StatusBadge from "@/components/StatusBadge";
@@ -253,7 +253,7 @@ export default function InvoiceDetailClient({ invoiceId }: { invoiceId: string }
             fields={{
               sellerName: business.name,
               vatNumber: business.vatNumber,
-              timestamp: new Date(invoice.issueDate ?? invoice.createdAt ?? Date.now()).toISOString(),
+              timestamp: parseApiDate(invoice.issueDate ?? invoice.createdAt ?? Date.now()).toISOString(),
               total: invoice.total,
               vatAmount: invoice.vatAmount,
             }}

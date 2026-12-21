@@ -112,8 +112,8 @@ export default function InvoiceItemsEditor({
 
                 <div className="flex items-center gap-2">
                   <button
-                    aria-label={en ? "Decrease quantity" : "تقليل الكمية"}
                     type="button"
+                    aria-label={en ? `Decrease quantity: ${item.name}` : `إنقاص الكمية: ${item.name}`}
                     onClick={() =>
                       onUpdate(index, {
                         quantity: Math.max(1, item.quantity - 1),
@@ -128,7 +128,7 @@ export default function InvoiceItemsEditor({
                   </span>
                   <button
                     type="button"
-                    aria-label={en ? "Increase quantity" : "زيادة الكمية"}
+                    aria-label={en ? `Increase quantity: ${item.name}` : `زيادة الكمية: ${item.name}`}
                     onClick={() => onUpdate(index, { quantity: item.quantity + 1 })}
                     className="flex h-11 w-11 items-center justify-center rounded-lg bg-gray-200 text-gray-700 active:bg-gray-300"
                   >
