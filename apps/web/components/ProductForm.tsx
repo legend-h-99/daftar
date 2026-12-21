@@ -245,7 +245,7 @@ export default function ProductForm({ product }: ProductFormProps) {
         disabled={saving}
         className="motion-press w-full rounded-2xl bg-brand-700 py-3.5 text-base font-bold text-white transition active:bg-brand-800 disabled:opacity-60"
       >
-        {saving ? (en ? "Saving..." : "جاري الحفظ...") : (en ? "Save" : "حفظ")}
+        {saving ? (en ? "Saving..." : "جارٍ الحفظ...") : (en ? "Save" : "حفظ")}
       </button>
 
       {isEdit && (
@@ -261,7 +261,7 @@ export default function ProductForm({ product }: ProductFormProps) {
           }`}
         >
           <Trash2 className="h-4 w-4" />
-          {deleting ? (en ? "Deleting..." : "جاري الحذف...") : deletingConfirm ? (en ? "Press again to confirm" : "اضغط مرة ثانية للتأكيد") : (en ? "Delete product" : "حذف المنتج")}
+          {deleting ? (en ? "Deleting..." : "جارٍ الحذف...") : deletingConfirm ? (en ? "Press again to confirm" : "اضغط مرة ثانية للتأكيد") : (en ? "Delete product" : "حذف المنتج")}
         </button>
       )}
     </form>

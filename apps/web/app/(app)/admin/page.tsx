@@ -64,7 +64,7 @@ function Panel({ title, description, icon: Icon, action, children, id }: {
 }
 
 function LoadingDashboard({ en }: { en: boolean }) {
-  return <div role="status" aria-label={en ? "Loading admin dashboard" : "جاري تحميل لوحة الإدارة"} className="space-y-4"><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[0,1,2,3].map(i => <div key={i} className="h-36 animate-pulse rounded-2xl border border-border bg-card" />)}</div><div className="grid gap-4 lg:grid-cols-3"><div className="h-72 animate-pulse rounded-2xl border border-border bg-card lg:col-span-2" /><div className="h-72 animate-pulse rounded-2xl border border-border bg-card" /></div></div>;
+  return <div role="status" aria-label={en ? "Loading admin dashboard" : "جارٍ تحميل لوحة الإدارة"} className="space-y-4"><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[0,1,2,3].map(i => <div key={i} className="h-36 animate-pulse rounded-2xl border border-border bg-card" />)}</div><div className="grid gap-4 lg:grid-cols-3"><div className="h-72 animate-pulse rounded-2xl border border-border bg-card lg:col-span-2" /><div className="h-72 animate-pulse rounded-2xl border border-border bg-card" /></div></div>;
 }
 
 export default function AdminPage() {
@@ -113,14 +113,14 @@ export default function AdminPage() {
     const key = `${target.id}:${kind}`;
     if (confirming !== key) { setConfirming(key); return; }
     setConfirming(null); setSending(key); setNotice(null);
-    try { await apiPost(`/admin/users/${target.id}/${kind}`, {}); setNotice({ ok: true, text: en ? `Link sent to ${target.email}` : `تم إرسال الرابط إلى ${target.email}` }); void loadOverview(); }
+    try { await apiPost(`/admin/users/${target.id}/${kind}`, {}); setNotice({ ok: true, text: en ? `Link sent to ${target.email}` : `أُرسل الرابط إلى ${target.email}` }); void loadOverview(); }
     catch (err) { setNotice({ ok: false, text: err instanceof ApiError ? err.message : en ? "Could not send" : "تعذر الإرسال" }); }
     finally { setSending(null); }
   }
 
   function linkButton(target: FoundUser, kind: LinkKind, label: string) {
     const key = `${target.id}:${kind}`;
-    return <button type="button" onClick={() => sendLink(target, kind)} disabled={sending !== null} className={`min-h-10 rounded-full border px-3 text-xs font-bold disabled:opacity-50 ${confirming === key ? "border-amber-400 bg-amber-50 text-amber-800" : "border-brand-200 text-brand-700 dark:border-brand-800 dark:text-brand-300"}`}>{sending === key ? (en ? "Sending..." : "جاري الإرسال...") : confirming === key ? (en ? "Tap again to send" : "اضغط مرة ثانية للإرسال") : label}</button>;
+    return <button type="button" onClick={() => sendLink(target, kind)} disabled={sending !== null} className={`min-h-10 rounded-full border px-3 text-xs font-bold disabled:opacity-50 ${confirming === key ? "border-amber-400 bg-amber-50 text-amber-800" : "border-brand-200 text-brand-700 dark:border-brand-800 dark:text-brand-300"}`}>{sending === key ? (en ? "Sending..." : "جارٍ الإرسال...") : confirming === key ? (en ? "Tap again to send" : "اضغط مرة ثانية للإرسال") : label}</button>;
   }
 
   const firstName = (user?.name ?? "").split(" ")[0];
@@ -128,7 +128,7 @@ export default function AdminPage() {
   const alerts = overview ? [
     overview.errors24h > 0 ? { tone: "red", text: en ? `${overview.errors24h} server errors need review` : `${overview.errors24h} أخطاء خادم تحتاج مراجعة` } : null,
     overview.unverifiedEmailUsers > 0 ? { tone: "amber", text: en ? `${overview.unverifiedEmailUsers} accounts await email verification` : `${overview.unverifiedEmailUsers} حسابات بانتظار تأكيد البريد` } : null,
-    overview.activeBusinesses7d === 0 ? { tone: "amber", text: en ? "No business activity recorded in the last 7 days" : "لا يوجد نشاط تجاري مسجل خلال آخر 7 أيام" } : null,
+    overview.activeBusinesses7d === 0 ? { tone: "amber", text: en ? "No business activity recorded in the last 7 days" : "لا يوجد نشاط تجارٍ مسجل خلال آخر 7 أيام" } : null,
   ].filter(Boolean) as { tone: string; text: string }[] : [];
 
   return <div className="space-y-5">

@@ -1,5 +1,7 @@
-const CACHE = "daftar-v1";
-const OFFLINE_URL = "/offline";
+const CACHE = "daftar-v3";
+// Use a canonical, self-contained document: Next pages need uncached chunks
+// to hydrate, and redirected responses cannot fulfill offline navigation.
+const OFFLINE_URL = "/offline-fallback/";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(

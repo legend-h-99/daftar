@@ -118,7 +118,7 @@ export default function InventoryPage() {
         <div className="flex items-start gap-2.5 rounded-2xl bg-green-50 px-4 py-3">
           <ArrowDownLeft className="mt-0.5 h-4 w-4 shrink-0 text-green-700" strokeWidth={2.25} aria-hidden="true" />
           <span className="text-sm font-semibold text-green-800">
-            {language === "ar" ? "تم حفظ فاتورة الشراء وتحديث كميات المخزون مباشرة" : "Purchase saved and stock quantities updated."}
+            {language === "ar" ? "حُفظت فاتورة الشراء وحُدّثت كميات المخزون" : "Purchase saved and stock quantities updated."}
           </span>
         </div>
       )}

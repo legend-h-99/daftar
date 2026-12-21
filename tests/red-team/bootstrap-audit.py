@@ -38,3 +38,5 @@ for p in sorted((r/'supabase/migrations').glob('*.sql')):
 sql((r/'supabase/migrations/20261103010000_audit_financial_integrity.sql').read_text(),'new remediation migration (production baseline without payment ledger)')
 
 sql((r/'supabase/migrations/20261103020000_business_data_export.sql').read_text(),'business export migration')
+
+sql((r/'supabase/migrations/20261218010000_recost_recipes_on_material_price.sql').read_text(),'material price changes recost recipes')
