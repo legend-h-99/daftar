@@ -81,7 +81,7 @@ export default function InvoiceCustomerField({
       )}
       {!selected && query.trim() && (
         <p className="mt-1.5 text-xs text-gray-500">
-          {en ? `“${query.trim()}” will be added as a new customer` : <>سيتم إضافة &quot;{query.trim()}&quot; كزبون جديد</>}
+          {en ? `“${query.trim()}” will be added as a new customer` : <>سيُضاف &quot;{query.trim()}&quot; إلى قائمة الزبائن</>}
         </p>
       )}
     </div>

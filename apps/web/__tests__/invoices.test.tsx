@@ -414,7 +414,7 @@ describe("صفحة الفواتير (Invoices)", () => {
       render(<InvoicesPage />);
       await waitFor(() =>
         expect(
-          screen.getByText("تم حفظ الفاتورة وتحديث المخزون مباشرة"),
+          screen.getByText("حُفظت الفاتورة وحُدّث المخزون"),
         ).toBeInTheDocument(),
       );
       // إعادة التهيئة
@@ -436,7 +436,7 @@ describe("صفحة الفواتير (Invoices)", () => {
         expect(vi.mocked(apiGet)).toHaveBeenCalled(),
       );
       expect(
-        screen.queryByText("تم حفظ الفاتورة وتحديث المخزون مباشرة"),
+        screen.queryByText("حُفظت الفاتورة وحُدّث المخزون"),
       ).not.toBeInTheDocument();
     });
   });

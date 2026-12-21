@@ -135,7 +135,7 @@ describe("صفحة الرئيسية (Dashboard)", () => {
       vi.mocked(apiGet).mockReturnValue(new Promise(() => {})); // never resolves
       render(<DashboardPage />);
       expect(
-        screen.getByRole("status", { name: /جاري تحميل/ }),
+        screen.getByRole("status", { name: /جارٍ تحميل/ }),
       ).toBeInTheDocument();
     });
 
@@ -144,7 +144,7 @@ describe("صفحة الرئيسية (Dashboard)", () => {
       render(<DashboardPage />);
       await waitFor(() =>
         expect(
-          screen.queryByRole("status", { name: /جاري تحميل/ }),
+          screen.queryByRole("status", { name: /جارٍ تحميل/ }),
         ).not.toBeInTheDocument(),
       );
     });

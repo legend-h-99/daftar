@@ -28,12 +28,12 @@ export interface Invoice {
 
 export interface CreateInvoicePayload {
   customerId?: string;
-  items: Array<{
+  items: {
     productId?: string;
     name: string;
     quantity: number;
     unitPrice: number;
-  }>;
+  }[];
   notes?: string;
   dueDate?: string;
 }
