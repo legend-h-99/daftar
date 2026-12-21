@@ -112,7 +112,7 @@ function ForgotPasswordContent() {
                   className="motion-press mt-1 w-full rounded-2xl bg-brand-700 py-3.5 text-sm font-bold text-white transition-all active:scale-[0.98] active:bg-brand-800 disabled:opacity-60"
                 >
                   {loading
-                    ? (language === "ar" ? "جاري الإرسال..." : "Sending...")
+                    ? (language === "ar" ? "جارٍ الإرسال..." : "Sending...")
                     : (language === "ar" ? "إرسال رابط إعادة التعيين" : "Send reset link")}
                 </button>
               </form>

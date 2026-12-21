@@ -1,0 +1,14 @@
+diff --git a/dist/edge-launcher.js b/dist/edge-launcher.js
+index 1bf05f076fe8a4bc6952635cfb97624016941d8f..1e5f902cf294d7778760b823824e39f0323fb0d2 100644
+--- a/dist/edge-launcher.js
++++ b/dist/edge-launcher.js
+@@ -18,7 +18,8 @@ exports.killAll = exports.launch = exports.Launcher = void 0;
+ const childProcess = require("child_process");
+ const fs = require("fs");
+ const net = require("net");
+-const rimraf = require("rimraf");
++// Node 22 removes literal paths without the obsolete rimraf/glob chain.
++const rimraf = (directory, callback) => fs.rm(directory, { recursive: true, force: true, maxRetries: 3 }, callback);
+ const edgeFinder = require("./edge-finder");
+ const random_port_1 = require("./random-port");
+ const flags_1 = require("./flags");

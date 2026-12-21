@@ -99,7 +99,7 @@ describe("صفحة تسجيل الدخول بدون رقم الجوال", () => 
     await user.type(screen.getByLabelText("البريد الإلكتروني"), "test@example.com");
     await user.type(screen.getByLabelText("كلمة المرور"), "password123");
     await user.click(screen.getByRole("button", { name: "إنشاء الحساب" }));
-    expect(await screen.findByText("تم التسجيل بنجاح!")).toBeInTheDocument();
+    expect(await screen.findByText("اكتمل التسجيل!")).toBeInTheDocument();
     expect(mockFetch).toHaveBeenCalledWith(
       "http://localhost:3001/api/auth/email/register",
       expect.objectContaining({

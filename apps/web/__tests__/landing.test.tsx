@@ -63,7 +63,7 @@ describe("صفحة الـ Landing", () => {
 
     it("يشرح الفائدة بلغة المستخدم", () => {
       render(<LandingPage />);
-      expect(screen.getByText(/سجّل مبيعاتك ومصاريفك وتكلفة منتجاتك/)).toHaveTextContent("بدون خبرة محاسبية");
+      expect(screen.getByText(/سجّل مبيعاتك ومصاريفك وتكلفة منتجاتك/)).toHaveTextContent("بلا خبرة محاسبية");
     });
 
     it("كل أزرار 'ابدأ مجانًا' تشير إلى /login", () => {
@@ -104,9 +104,9 @@ describe("صفحة الـ Landing", () => {
 
     it("يعرض الفائدة لكل ميزة", () => {
       render(<LandingPage />);
-      expect(screen.getByText("لا تضيع وقتك في الورقة")).toBeInTheDocument();
+      expect(screen.getByText("لا تُضع وقتك في الفواتير الورقية")).toBeInTheDocument();
       expect(screen.getByText("اعرف أين يذهب كل ريال")).toBeInTheDocument();
-      expect(screen.getByText("تعرف متى تعيد الطلب")).toBeInTheDocument();
+      expect(screen.getByText("اعرف متى تعيد الطلب")).toBeInTheDocument();
       expect(screen.getByText("قرّر بثقة في نهاية الشهر")).toBeInTheDocument();
     });
   });
@@ -126,7 +126,10 @@ describe("صفحة الـ Landing", () => {
     const details = document.querySelector("details")!;
     expect(details).not.toHaveAttribute("open");
     expect(within(details).getByText("29")).toBeInTheDocument();
-    expect(screen.getByText(/لا يتم تحصيل أي مبلغ الآن/)).toBeVisible();
+    expect(within(details).getByText("100 فاتورة في الشهر")).toBeInTheDocument();
+    expect(within(details).getByText("300 فاتورة في الشهر")).toBeInTheDocument();
+    expect(within(details).getByText("30 صفحة قراءة آلية شهريًا — قريبًا")).toBeInTheDocument();
+    expect(screen.getByText(/لا نحصّل منك مبلغًا الآن/)).toBeVisible();
     expect(screen.getByText(/أمثلة توضيحية للاستخدام، وليست شهادات عملاء/)).toBeInTheDocument();
   });
 
@@ -147,9 +150,9 @@ describe("صفحة الـ Landing", () => {
       expect(questions.length).toBeGreaterThanOrEqual(7);
     });
 
-    it("يعرض سؤال 'ما هو تطبيق دفتر؟' وإجابته", () => {
+    it("يعرض سؤال 'ما تطبيق دفتر؟' وإجابته", () => {
       render(<LandingPage />);
-      expect(screen.getByText("ما هو تطبيق دفتر؟")).toBeInTheDocument();
+      expect(screen.getByText("ما تطبيق دفتر؟")).toBeInTheDocument();
       // الإجابة مقيّدة بالـ dl لتجنّب تعارض مع الـ blockquote في Hero
       const dl = document.querySelector<HTMLElement>("#faq dl")!;
       expect(
@@ -186,17 +189,17 @@ describe("صفحة الـ Landing", () => {
   // ── Final CTA ─────────────────────────────────────────────────────────────
 
   describe("CTA النهائي", () => {
-    it("يعرض عنوان 'ابدأ تتابع حساباتك اليوم'", () => {
+    it("يعرض عنوان 'تابع حساباتك من اليوم'", () => {
       render(<LandingPage />);
       expect(
-        screen.getByText("ابدأ تتابع حساباتك اليوم"),
+        screen.getByText("تابع حساباتك من اليوم"),
       ).toBeInTheDocument();
     });
 
     it("يعرض نصًا عربيًا ثانويًا بدل العبارة الإنجليزية", () => {
       render(<LandingPage />);
       expect(
-        screen.getByText(/دفتر مجاني للبدء/),
+        screen.getByText(/ابدأ مع دفتر مجانًا/),
       ).toBeInTheDocument();
     });
   });

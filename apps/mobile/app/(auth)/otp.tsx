@@ -15,7 +15,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthStore } from '../../src/store/auth.store';
 import { authService } from '../../src/lib/services/auth.service';
-import { Colors, Spacing, FontFamily } from '../../src/constants';
+import { Colors, Spacing } from '../../src/constants';
 import { Text, Button } from '../../src/components/ui';
 import { OtpInput } from '../../src/components/shared/OtpInput';
 
