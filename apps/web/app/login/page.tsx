@@ -164,7 +164,7 @@ export default function LoginPage() {
         <div className="relative z-10 w-full max-w-sm animate-slide-up rounded-2xl border border-border bg-card p-8 shadow-sm text-center">
           <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-green-600 dark:text-green-400" />
           <h2 className="text-xl font-extrabold text-foreground">
-            {language === "ar" ? "تم التسجيل بنجاح!" : "Registration successful!"}
+            {language === "ar" ? "اكتمل التسجيل!" : "Registration successful!"}
           </h2>
           <p className="mt-3 text-sm text-muted-foreground">
             {language === "ar" ? (
@@ -451,7 +451,7 @@ export default function LoginPage() {
             className="motion-press w-full rounded-2xl border border-border bg-accent py-3 text-sm font-semibold text-primary transition-all active:scale-[0.98] active:bg-brand-100 disabled:opacity-60"
           >
             {demoLoading
-              ? (language === "ar" ? "جاري الدخول..." : "Signing in...")
+              ? (language === "ar" ? "جارٍ الدخول..." : "Signing in...")
               : (language === "ar" ? "دخول تجريبي" : "Try demo")}
           </button>
         </div>

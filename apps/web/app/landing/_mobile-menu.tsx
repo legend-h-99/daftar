@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const LINKS = [
-  { href: "#features", label: "المزايا" },
+  { href: "/guides", label: "دليل المشاريع" },
   { href: "#pricing", label: "المتاح مجانًا" },
   { href: "#faq", label: "الأسئلة الشائعة" },
 ];
@@ -49,13 +50,13 @@ export default function MobileMenu() {
         <ul className="flex flex-col">
           {LINKS.map(({ href, label }) => (
             <li key={href}>
-              <a
+              <Link
                 href={href}
                 onClick={() => setOpen(false)}
                 className="flex min-h-12 items-center border-b border-gray-100 text-base font-semibold text-gray-700 hover:text-brand-700"
               >
                 {label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

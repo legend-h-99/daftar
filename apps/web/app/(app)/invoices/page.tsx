@@ -132,7 +132,7 @@ export default function InvoicesPage() {
       {created && (
         <Alert className="rounded-lg border-green-200 bg-green-50">
           <AlertDescription className="font-medium text-green-700">
-            {language === "ar" ? "تم حفظ الفاتورة وتحديث المخزون مباشرة" : "Invoice saved and stock updated."}
+            {language === "ar" ? "حُفظت الفاتورة وحُدّث المخزون" : "Invoice saved and stock updated."}
           </AlertDescription>
         </Alert>
       )}

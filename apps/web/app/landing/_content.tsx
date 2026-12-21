@@ -5,7 +5,7 @@ import SaleDemo from "./_sale-demo";
 import CurrentMonth from "./_current-month";
 import LandingTracker from "./_tracker";
 import MobileMenu from "./_mobile-menu";
-import { PRICING_PLANS } from "@/lib/pricing";
+import { faqs } from "./_faq-data";
 import {
   FileText,
   Wallet,
@@ -22,8 +22,8 @@ const features: { icon: LucideIcon; title: string; benefit: string; body: string
   {
     icon: FileText,
     title: "فواتير من الجوال",
-    benefit: "لا تضيع وقتك في الورقة",
-    body: "أصدر فاتورة باسم المحل والزبون، صدّرها PDF عربي، وشاركها عبر واتساب من جوالك.",
+    benefit: "لا تُضع وقتك في الفواتير الورقية",
+    body: "أصدر فاتورة عربية باسم المحل والزبون، واحفظها بصيغة PDF، وأرسلها بواتساب من جوالك.",
   },
   {
     icon: Wallet,
@@ -34,97 +34,20 @@ const features: { icon: LucideIcon; title: string; benefit: string; body: string
   {
     icon: Package,
     title: "مخزون ووصفات",
-    benefit: "تعرف متى تعيد الطلب",
-    body: "منتجات بوصفات دقيقة. الدفتر يحتسب تكلفة الإنتاج، ويُنبّهك عند بلوغ حد إعادة الطلب الذي تحدده لكل صنف.",
+    benefit: "اعرف متى تعيد الطلب",
+    body: "سجّل مقادير وصفاتك. يحسب دفتر تكلفة الإنتاج، ويُنبّهك إذا بلغ المخزون حد إعادة الطلب الذي تحدده لكل صنف.",
   },
   {
     icon: BarChart3,
     title: "نتيجة مشروعك بوضوح",
     benefit: "قرّر بثقة في نهاية الشهر",
-    body: "تقرير للمبيعات وتكلفة المخزون المباع والمصاريف التي سجلتها. اكتمال البيانات يحدد دقة النتيجة.",
+    body: "تقرير للمبيعات وتكلفة المخزون المباع والمصاريف التي سجلتها. تكون النتيجة أدق كلما أكملت بياناتك.",
   },
 ];
 
-const faqs: { q: string; a: string }[] = [
-  {
-    q: "ما هو تطبيق دفتر؟",
-    a: "دفتر تطبيق محاسبة عربي مبسّط للمشاريع الصغيرة والأسر المنتجة في السعودية. يتيح تتبع المبيعات والمصاريف والفواتير والمخزون من مكان واحد — بلا مصطلحات محاسبية.",
-  },
-  {
-    q: "هل دفتر مجاني؟",
-    a: "الوظائف الحالية متاحة مجانًا، ولا تحتاج بطاقة ائتمانية. أي باقات مدفوعة مستقبلية ستُعلن مع حدودها وسياسة انتقال واضحة قبل تطبيقها.",
-  },
-  {
-    q: "هل يحتاج استخدامه تدريبًا أو خبرة محاسبية؟",
-    a: "لا. دفتر مصمّم لأصحاب المشاريع الصغيرة بلا خلفية محاسبية. الواجهة بلغة السوق اليومية — إذا عرفت تبيع، تقدر تستخدمه.",
-  },
-  {
-    q: "هل يعمل على الجوال؟",
-    a: "نعم. دفتر تطبيق ويب تقدر تضيفه لشاشتك الرئيسية مثل أي تطبيق. مشاركة الفاتورة عبر واتساب تعمل من واجهة المشاركة في الجوال؛ وعلى الكمبيوتر تنزّل ملف PDF وترفقه يدويًا.",
-  },
-  {
-    q: "كيف يختلف دفتر عن QuickBooks أو برامج المحاسبة الأخرى؟",
-    a: "برامج المحاسبة الكبيرة مصمّمة لمحاسبين في شركات كبيرة. دفتر مصمّم للأسر المنتجة والبيع من المنزل — واجهة بسيطة، عربي كامل، يشتغل من الجوال مباشرة.",
-  },
-  {
-    q: "هل بياناتي آمنة؟",
-    a: "تُحفظ بيانات حسابك وسجلاتك لتشغيل الحساب وعرض التقارير. تعالج خدمات الاستضافة وتسجيل الدخول هذه البيانات بقدر ما يلزم. حذف الحساب حاليًا بطلب عبر البريد وتُراجع الطلبات يدويًا. يرسل التطبيق أحداث استخدام عامة مجهولة يمكن إيقافها من إشعار الخصوصية، وتفاصيل البيانات ومزودي الخدمة فيه.",
-  },
-  {
-    q: "هل الفاتورة معتمدة لدى هيئة الزكاة والضريبة والجمارك؟",
-    a: "الفاتورة تحمل رمز QR بالحقول الأساسية لمتطلبات المرحلة الأولى من الفوترة الإلكترونية، ولا يوجد حاليًا ربط بين دفتر ومنصة «فاتورة» التابعة للهيئة. هذا لا يعني اعتمادًا رسميًا لنشاطك؛ التزامك بالمتطلبات يتوقف على حالتك الضريبية، فراجعها مع مختص.",
-  },
-  {
-    q: "هل يدعم دفتر اللغة الإنجليزية؟",
-    a: "يمكن التبديل بين العربية والإنجليزية من داخل التطبيق في أي وقت.",
-  },
-];
-
-const SITE_URL = "https://daftar1.com";
 
 /** Digits only, e.g. 9665XXXXXXXX. The WhatsApp link renders only when this is set at build time. */
 const SUPPORT_WHATSAPP = (process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP ?? "").replace(/\D/g, "");
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "دفتر",
-      alternateName: "Daftar",
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/icon`,
-      email: "info@daftar1.com",
-      areaServed: "SA",
-    },
-    {
-      "@type": "SoftwareApplication",
-      name: "دفتر",
-      alternateName: "Daftar",
-      url: `${SITE_URL}/`,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      inLanguage: ["ar", "en"],
-      publisher: { "@id": `${SITE_URL}/#organization` },
-      // Only the plan that is live today; paid plans are announced but not yet billable.
-      offers: PRICING_PLANS.filter((plan) => plan.monthly === 0).map((plan) => ({
-        "@type": "Offer",
-        name: plan.name,
-        price: "0",
-        priceCurrency: "SAR",
-      })),
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map(({ q, a }) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
-    },
-  ],
-};
 
 /* ─── Atoms ─────────────────────────────────────────────────────────────────── */
 
@@ -234,10 +157,6 @@ export default function LandingContent() {
   return (
     <main className="landing-page min-h-screen bg-[#f7f8f7] text-[#101914]" dir="rtl" lang="ar">
       <LandingTracker />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-      />
 
       <a
         href="#content"
@@ -252,9 +171,9 @@ export default function LandingContent() {
           <Logo />
           <div className="flex items-center gap-1 sm:gap-3">
             <nav aria-label="أقسام الصفحة" className="hidden items-center gap-1 sm:flex">
-              <a href="#features" className="inline-flex min-h-11 items-center rounded-2xl px-4 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700">
-                المزايا
-              </a>
+              <Link href="/guides" className="inline-flex min-h-11 items-center rounded-2xl px-4 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700">
+                دليل المشاريع
+              </Link>
               <a href="#pricing" className="inline-flex min-h-11 items-center rounded-2xl px-4 text-sm font-semibold text-gray-600 transition-colors hover:text-brand-700">
                 المتاح مجانًا
               </a>
@@ -274,8 +193,8 @@ export default function LandingContent() {
       </header>
 
       {/* ── 1. Hero ── */}
-      <section id="content" tabIndex={-1} className="scroll-mt-16 outline-none mx-auto grid w-full max-w-5xl items-center gap-8 px-5 pb-10 pt-6 sm:gap-12 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.9fr]">
-        <div className="animate-fade-up">
+      <section id="content" tabIndex={-1} className="mx-auto grid w-full max-w-5xl scroll-mt-16 grid-cols-1 items-center gap-8 px-5 pb-10 pt-6 outline-none sm:gap-12 sm:pb-20 sm:pt-20 lg:grid-cols-[1fr_0.9fr]">
+        <div className="min-w-0 animate-fade-up">
           <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-1.5 text-xs font-semibold text-brand-700">
             للأسر المنتجة والبيع من المنزل في السعودية
           </span>
@@ -287,7 +206,7 @@ export default function LandingContent() {
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-700 sm:text-lg">
-            سجّل مبيعاتك ومصاريفك وتكلفة منتجاتك، واعرف ربح مشروعك من مكان واحد — بدون خبرة محاسبية.
+            سجّل مبيعاتك ومصاريفك وتكلفة منتجاتك في دفتر واحد، واعرف ربح مشروعك بلا خبرة محاسبية.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -316,7 +235,7 @@ export default function LandingContent() {
           </ul>
         </div>
 
-        <div className="animate-fade-up [animation-delay:120ms]">
+        <div className="min-w-0 animate-fade-up [animation-delay:120ms]">
           <div aria-hidden="true">
             <LedgerPreview />
           </div>
@@ -334,7 +253,7 @@ export default function LandingContent() {
             كل حساباتك في دفتر واحد
           </h2>
           <p className="mt-3 text-base leading-relaxed text-gray-700">
-            أربع أدوات تكفي لتدير مشروعك — بلا تعقيد ولا مصطلحات.
+            أربع أدوات تعينك على إدارة حسابات مشروعك بلا تعقيد.
           </p>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -387,10 +306,10 @@ export default function LandingContent() {
       <section className="border-t border-gray-100 bg-white">
         <div className="mx-auto w-full max-w-3xl px-5 py-24 text-center">
           <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            ابدأ تتابع حساباتك اليوم
+            تابع حساباتك من اليوم
           </h2>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-gray-700">
-            سجّل مبيعات مشروعك المنزلي وتكاليفه، وراجع نتيجته الشهرية بناءً على بياناتك.
+            سجّل مبيعات مشروعك المنزلي وتكاليفه، واعرف ربحه كل شهر بحسب ما تسجّله.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
@@ -408,7 +327,7 @@ export default function LandingContent() {
             </a>
           </div>
           <p className="mt-5 text-xs text-gray-600">
-            دفتر مجاني للبدء، ومصمم عربيًا للمشاريع الصغيرة في السعودية.
+            ابدأ مع دفتر مجانًا؛ تطبيق عربي لأصحاب المشاريع الصغيرة في السعودية.
           </p>
         </div>
       </section>
@@ -431,6 +350,9 @@ export default function LandingContent() {
                 واتساب الدعم
               </a>
             )}
+            <Link href="/guides" className="inline-flex min-h-11 items-center px-3 hover:text-brand-700">
+              دليل المشاريع
+            </Link>
             <Link href="/privacy" className="inline-flex min-h-11 items-center px-3 hover:text-brand-700">
               إشعار الخصوصية
             </Link>

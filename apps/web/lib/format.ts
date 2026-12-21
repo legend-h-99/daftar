@@ -31,18 +31,28 @@ export function formatSAR(
   return locale === "en" ? `SAR ${formatted}` : `${formatted} ر.س`;
 }
 
+/** PostgREST returns legacy UTC timestamp columns without an offset. */
+export function parseApiDate(value: string | Date | number): Date {
+  if (value instanceof Date) return value;
+  if (typeof value === "string" && /[T ]\d{2}:\d{2}/.test(value) && !/(Z|[+-]\d{2}:?\d{2})$/i.test(value)) {
+    return new Date(value.replace(" ", "T") + "Z");
+  }
+  return new Date(value);
+}
+
 /**
  * Formats a date string/Date into an Arabic-friendly short date, e.g. ١٢‏/٠٧‏/٢٠٢٥
  * We keep Western digits for clarity/consistency with numeric inputs.
  */
 export function formatDate(date: string | Date | null | undefined): string {
   if (!date) return "";
-  const d = typeof date === "string" ? new Date(date) : date;
+  const d = parseApiDate(date);
   if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleDateString("en-GB", {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
+    timeZone: "Asia/Riyadh",
   });
 }
 
@@ -57,18 +67,17 @@ export function formatMonthLabel(monthStr: string, locale: "ar" | "en" = "ar"): 
   });
 }
 
-export function currentMonthStr(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  return `${now.getFullYear()}-${month}`;
+export function currentMonthStr(date = new Date()): string {
+  return currentDateStr(date).slice(0, 7);
 }
 
-/** Local calendar date for date inputs; ISO UTC slicing can shift a day near midnight. */
+/** Business dates and report periods use Riyadh, matching the API month bounds. */
 export function currentDateStr(date = new Date()): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(date);
+  const part = (name: string) => parts.find((p) => p.type === name)?.value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 export function shiftMonth(month: string, delta: number): string {
@@ -78,8 +87,8 @@ export function shiftMonth(month: string, delta: number): string {
 }
 
 export function toMonthStr(dateStr: string): string {
-  const d = new Date(dateStr);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const date = parseApiDate(dateStr);
+  return Number.isNaN(date.getTime()) ? "" : currentMonthStr(date);
 }
 
 /**
