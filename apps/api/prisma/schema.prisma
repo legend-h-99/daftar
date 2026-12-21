@@ -60,6 +60,7 @@ model Business {
   customers         Customer[]
   invoices          Invoice[]
   invoicePayments   InvoicePayment[]
+  fundingEntries    FundingEntry[]
   operationRequests OperationRequest[]
   expenses          Expense[]
   suppliers         Supplier[]
@@ -83,6 +84,11 @@ model User {
   business      Business? @relation(fields: [businessId], references: [id])
   createdAt     DateTime  @default(now())
   updatedAt     DateTime? @default(now()) @updatedAt @db.Timestamp(6)
+  // Bumped on password change; the Edge function rejects tokens with an older value.
+  tokenVersion  Int       @default(0)
+  // Added in production by 20261107104241_auth_session_hardening and bumped by
+  // reset_password_and_revoke_sessions(). The Edge function reads tokenVersion only.
+  sessionVersion Int      @default(0)
 
   emailVerifications EmailVerification[]
   passwordResets     PasswordReset[]
@@ -360,6 +366,8 @@ model InvoicePayment {
   source     String
 
   @@index([businessId, occurredAt], map: "InvoicePayment_business_date_idx")
+  // Production index from 20261107104241_auth_session_hardening.
+  @@index([invoiceId])
 }
 
 // Idempotency records for mutating API requests.
@@ -395,6 +403,20 @@ model TokenBlacklist {
   createdAt DateTime @default(now())
 
   @@index([expiresAt])
+}
+
+model FundingEntry {
+  id String @id @default(dbgenerated("(gen_random_uuid())::text"))
+  businessId String
+  business Business @relation(fields: [businessId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  requestId String @db.Uuid
+  kind String
+  amount Decimal @db.Decimal(14, 2)
+  date DateTime @db.Date
+  note String?
+  createdAt DateTime @default(now()) @db.Timestamptz
+  @@unique([businessId, requestId])
+  @@index([businessId, date], map: "FundingEntry_business_date_idx")
 }
 
 model AdminAuditLog {
