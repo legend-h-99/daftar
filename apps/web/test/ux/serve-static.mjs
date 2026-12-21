@@ -13,7 +13,11 @@ const server = createServer(async (req, res) => {
  try {
   let file=path.resolve(root,`.${decodeURIComponent(url.pathname)}`);
   if(file!==root && !file.startsWith(`${root}${path.sep}`))throw new Error('Invalid path');
-  if((await stat(file)).isDirectory())file=path.join(file,'index.html');
+  if((await stat(file)).isDirectory()){
+   // Cloudflare Pages canonicalizes directory URLs before serving their HTML.
+   if(!url.pathname.endsWith('/')){res.writeHead(308,{Location:url.pathname+'/'+url.search});res.end();return;}
+   file=path.join(file,'index.html');
+  }
   const content=await readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(content);
  }catch{res.writeHead(404);res.end('Not found');}
 });

@@ -344,7 +344,7 @@ describe("صفحة الإعداد الأولي (Onboarding)", () => {
       await user.click(screen.getByRole("button", { name: "حفظ والمتابعة" }));
       await waitFor(() =>
         expect(
-          screen.getByRole("button", { name: "جاري الحفظ..." }),
+          screen.getByRole("button", { name: "جارٍ الحفظ..." }),
         ).toBeDisabled(),
       );
     });

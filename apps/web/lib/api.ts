@@ -1,3 +1,4 @@
+import { BUSINESS_DATA_CHANGED } from "./data-events";
 import { clearToken, getToken, usesSessionProxy } from "./auth";
 import { DEMO_MODE, demoApiFetch } from "./demo-api";
 
@@ -178,6 +179,11 @@ export async function apiFetch<T = unknown>(
       // response body wasn't JSON, keep the default message
     }
     throw new ApiError(message, response.status, code);
+  }
+
+  if (typeof window !== "undefined" && (options.method ?? "GET") !== "GET" && options.method !== "HEAD" &&
+      /^\/(invoices|purchases|expenses|inventory|materials|products)([/?]|$)/.test(path)) {
+    window.dispatchEvent(new Event(BUSINESS_DATA_CHANGED));
   }
 
   if (response.status === 204) {

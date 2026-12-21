@@ -19,5 +19,5 @@ export default function DataExport({ ar }: { ar: boolean }) {
     } catch (e) { setError(e instanceof ApiError ? e.message : ar ? "تعذر التصدير" : "Export failed"); }
     finally { setBusy(false); }
   }
-  return <div className="mt-6"><button type="button" disabled={busy} onClick={download} className="min-h-11 rounded-lg bg-primary px-4 py-2 text-primary-foreground">{busy ? (ar ? "جاري التصدير..." : "Exporting...") : (ar ? "تنزيل بيانات نشاطي" : "Download my business data")}</button>{error && <p role="alert">{error}</p>}</div>;
+  return <div className="mt-6"><button type="button" disabled={busy} onClick={download} className="min-h-11 rounded-lg bg-primary px-4 py-2 text-primary-foreground">{busy ? (ar ? "جارٍ التصدير..." : "Exporting...") : (ar ? "تنزيل بيانات نشاطي" : "Download my business data")}</button>{error && <p role="alert">{error}</p>}</div>;
 }

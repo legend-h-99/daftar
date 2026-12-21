@@ -94,7 +94,7 @@ export default function SupplierSheet({
           disabled={saving}
           className="motion-press w-full rounded-2xl bg-brand-700 py-3.5 text-base font-bold text-white active:bg-brand-800 disabled:opacity-60"
         >
-          {saving ? (en ? "Saving..." : "جاري الحفظ...") : (en ? "Save" : "حفظ")}
+          {saving ? (en ? "Saving..." : "جارٍ الحفظ...") : (en ? "Save" : "حفظ")}
         </button>
       </form>
     </BottomSheet>

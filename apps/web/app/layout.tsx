@@ -18,7 +18,7 @@ const tajawal = Tajawal({
 export const metadata: Metadata = {
   metadataBase: new URL("https://daftar1.com"),
   title: "دفتر - إدارة حسابات محلك بسهولة",
-  description: "دفتر يساعدك تتابع مبيعاتك ومصاريفك وفواتيرك بكل سهولة، خاص بأصحاب المشاريع الصغيرة.",
+  description: "تابع مبيعاتك ومصاريفك وفواتيرك مع دفتر؛ تطبيق محاسبة سهل لأصحاب المشاريع الصغيرة.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
