@@ -61,6 +61,7 @@ model Business {
   invoices          Invoice[]
   invoicePayments   InvoicePayment[]
   operationRequests OperationRequest[]
+  fundingEntries    FundingEntry[]
   expenses          Expense[]
   suppliers         Supplier[]
   purchases         Purchase[]
@@ -399,6 +400,21 @@ model TokenBlacklist {
   createdAt DateTime @default(now())
 
   @@index([expiresAt])
+}
+
+model FundingEntry {
+  id         String   @id @default(dbgenerated("(gen_random_uuid())::text"))
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  requestId  String   @db.Uuid
+  kind       String
+  amount     Decimal  @db.Decimal(14, 2)
+  date       DateTime @db.Date
+  note       String?
+  createdAt  DateTime @default(now()) @db.Timestamptz
+
+  @@unique([businessId, requestId])
+  @@index([businessId, date], map: "FundingEntry_business_date_idx")
 }
 
 model AdminAuditLog {
