@@ -28,7 +28,7 @@ function normaliseSaudiPhone(raw: string): string {
   return raw.trim();
 }
 
-const IS_DEV = process.env.EXPO_PUBLIC_API_URL?.includes('localhost') ?? true;
+const IS_DEV = __DEV__;
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();

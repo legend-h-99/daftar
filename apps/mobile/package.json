@@ -8,7 +8,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "lint": "eslint .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test:config": "node --experimental-strip-types --test test/api-url.test.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/tajawal": "^0.3.0",
