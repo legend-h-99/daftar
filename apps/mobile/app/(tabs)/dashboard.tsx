@@ -58,7 +58,7 @@ export default function DashboardScreen() {
       {/* ─── Colored header band ─── */}
       <View style={[styles.headerBand, { paddingTop: insets.top + Spacing.md }]}>
         <Text style={styles.greeting}>
-          {user?.businessName ? `مرحباً، ${user.businessName}` : 'الرئيسية'}
+          {user?.business?.name ? `مرحباً، ${user.business.name}` : 'الرئيسية'}
         </Text>
         <Text style={styles.monthLabel}>{getCurrentMonthLabel()}</Text>
       </View>

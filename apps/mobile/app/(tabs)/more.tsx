@@ -101,30 +101,24 @@ export default function MoreScreen() {
       <Card style={styles.profileCard}>
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>
-            {(user?.businessName ?? user?.phone ?? '?').charAt(0)}
+            {(user?.business?.name ?? user?.phone ?? '?').charAt(0)}
           </Text>
         </View>
         <View style={styles.profileInfo}>
-          {user?.businessName ? (
-            <Text variant="headline">{user.businessName}</Text>
+          {user?.business?.name ? (
+            <Text variant="headline">{user.business.name}</Text>
           ) : null}
           <Text variant="body" color="inkSecondary">{user?.phone ?? ''}</Text>
         </View>
       </Card>
 
       <Card style={styles.menuCard}>
-        <MenuItem label="المنتجات والمخزون" onPress={() => {}} />
+        <MenuItem label="المنتجات والوصفات" onPress={() => router.push('/products')} />
         <View style={styles.divider} />
-        <MenuItem label="الموردون" onPress={() => {}} />
-        <View style={styles.divider} />
-        <MenuItem label="المشتريات" onPress={() => {}} />
-        <View style={styles.divider} />
-        <MenuItem label="التقارير" onPress={() => {}} />
+        <MenuItem label="المخزون" onPress={() => router.push('/inventory')} />
       </Card>
 
       <Card style={styles.menuCard}>
-        <MenuItem label="إعدادات الحساب" onPress={() => {}} />
-
         {biometricSupported ? (
           <>
             <View style={styles.divider} />

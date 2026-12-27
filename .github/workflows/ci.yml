@@ -28,6 +28,8 @@ jobs:
         run: pnpm audit --prod --audit-level high
       - name: Verify parser and Metro compatibility
         run: node --test apps/mobile/test/dependency-security.test.cjs
+      - name: Verify native API release configuration
+        run: pnpm --filter @daftar/mobile test:config
       - name: Lint mobile
         run: pnpm --filter @daftar/mobile lint
       - name: Type-check mobile

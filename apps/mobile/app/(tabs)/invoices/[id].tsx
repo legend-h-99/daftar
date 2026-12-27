@@ -1,5 +1,5 @@
 /**
- * تفاصيل الفاتورة — Invoice detail screen (placeholder)
+ * تفاصيل الفاتورة — Invoice detail screen
  * Shows invoice number, customer, items, total, and payment status.
  */
 import React from 'react';
@@ -26,7 +26,7 @@ export default function InvoiceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
 
-  const { data: invoice, isLoading } = useQuery({
+  const { data: invoice, isLoading, isError, refetch } = useQuery({
     queryKey: ['invoice', id],
     queryFn: () => invoicesService.get(id!),
     select: (res) => res.data,
@@ -42,7 +42,7 @@ export default function InvoiceDetailScreen() {
           style={styles.backBtn}
         />
         <Text variant="title">
-          {invoice ? `فاتورة #${invoice.invoiceNumber}` : 'تفاصيل الفاتورة'}
+          {invoice ? `فاتورة #${invoice.number}` : 'تفاصيل الفاتورة'}
         </Text>
       </View>
 
@@ -50,16 +50,21 @@ export default function InvoiceDetailScreen() {
         <Text variant="body" color="inkSecondary" style={styles.loading}>
           جاري التحميل…
         </Text>
+      ) : isError ? (
+        <View style={styles.loading}>
+          <Text variant="body" color="danger">تعذر تحميل الفاتورة</Text>
+          <Button title="إعادة المحاولة" onPress={() => { void refetch(); }} />
+        </View>
       ) : invoice ? (
         <>
           {/* Status + customer */}
           <Card style={styles.infoCard}>
             <View style={styles.infoRow}>
               <Badge variant={STATUS_MAP[invoice.status]} />
-              <Text variant="headline">{invoice.customerName}</Text>
+              <Text variant="headline">{invoice.customer?.name ?? 'بدون زبون'}</Text>
             </View>
             <Text variant="label" color="inkSecondary">
-              {formatDate(invoice.createdAt, { day: 'numeric', month: 'long', year: 'numeric' })}
+              {invoice.createdAt ? formatDate(invoice.createdAt, { day: 'numeric', month: 'long', year: 'numeric' }) : ''}
             </Text>
           </Card>
 
@@ -69,10 +74,10 @@ export default function InvoiceDetailScreen() {
             {invoice.items.map((item) => (
               <View key={item.id} style={styles.itemRow}>
                 <Text variant="body" style={styles.itemTotal}>
-                  {formatAmount(item.total)}
+                  {formatAmount(item.quantity * item.unitPrice)}
                 </Text>
                 <View style={styles.itemMeta}>
-                  <Text variant="body">{item.productName}</Text>
+                  <Text variant="body">{item.name}</Text>
                   <Text variant="label" color="inkSecondary">
                     {item.quantity} × {formatAmount(item.unitPrice)}
                   </Text>
@@ -93,7 +98,7 @@ export default function InvoiceDetailScreen() {
               <View style={styles.totalRow}>
                 <Text variant="body" color="danger">المتبقي</Text>
                 <Text variant="body" color="danger">
-                  {formatAmount(invoice.remainingAmount)}
+                  {formatAmount(invoice.total - (invoice.paidAmount ?? 0))}
                 </Text>
               </View>
             )}
@@ -142,5 +147,5 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   totalAmount: { color: Colors.brandDeep },
-  loading: { textAlign: 'center', marginTop: Spacing.xl },
+  loading: { alignItems: 'center', gap: Spacing.sm, marginTop: Spacing.xl },
 });

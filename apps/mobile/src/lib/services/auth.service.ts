@@ -11,18 +11,19 @@ export interface VerifyOtpPayload {
 
 export interface AuthResponse {
   accessToken: string;
+  hasBusiness: boolean;
   user: {
     id: string;
     phone: string;
-    businessName?: string;
+    businessId?: string | null;
   };
 }
 
 export interface MeResponse {
   id: string;
-  phone: string;
-  businessName?: string;
-  createdAt: string;
+  phone?: string | null;
+  businessId?: string | null;
+  business?: { id: string; name: string; city?: string | null; vatEnabled: boolean; vatNumber?: string | null } | null;
 }
 
 export const authService = {
@@ -34,6 +35,9 @@ export const authService = {
 
   me: () =>
     apiClient.get<MeResponse>('/auth/me'),
+
+  onboard: (payload: { name: string; city?: string; vatEnabled: boolean; vatNumber?: string }) =>
+    apiClient.post<{ accessToken: string; business: NonNullable<MeResponse['business']> }>('/onboarding', payload),
 
   logout: () =>
     apiClient.post('/auth/logout'),

@@ -15,7 +15,7 @@ import { authService } from '../../src/lib/services/auth.service';
 import { Colors, Spacing, FontFamily } from '../../src/constants';
 import { Text, Button, TextInput } from '../../src/components/ui';
 import { getToken } from '../../src/lib/api';
-import { BIOMETRIC_KEY } from '../../src/store/auth.store';
+import { BIOMETRIC_KEY, useAuthStore } from '../../src/store/auth.store';
 
 function normaliseSaudiPhone(raw: string): string {
   const digits = raw.replace(/\D/g, '');
@@ -28,7 +28,7 @@ function normaliseSaudiPhone(raw: string): string {
   return raw.trim();
 }
 
-const IS_DEV = process.env.EXPO_PUBLIC_API_URL?.includes('localhost') ?? true;
+const IS_DEV = __DEV__;
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -63,7 +63,10 @@ export default function LoginScreen() {
       });
 
       if (result.success) {
-        router.replace('/(tabs)/dashboard');
+        await useAuthStore.getState().loadMe();
+        const state = useAuthStore.getState();
+        if (state.sessionError) setError('تعذر الاتصال بدفتر؛ حاول ثانية.');
+        else if (state.isAuthenticated) router.replace(state.user?.businessId ? '/(tabs)/dashboard' : '/onboarding');
         return;
       }
 

@@ -25,3 +25,12 @@ export function formatDateNow(options?: Intl.DateTimeFormatOptions): string {
   const opts = options ?? { month: 'long', year: 'numeric' };
   return latinDigits(new Date().toLocaleDateString('ar-SA', opts));
 }
+
+export function riyadhToday(): string {
+  // Saudi Arabia uses UTC+3 throughout the year.
+  return new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+export function riyadhMonth(): string {
+  return riyadhToday().slice(0, 7);
+}

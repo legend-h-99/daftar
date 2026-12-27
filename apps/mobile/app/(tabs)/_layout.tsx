@@ -1,12 +1,18 @@
 import React from 'react';
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { Colors, FontFamily } from '../../src/constants';
+import { useAuthStore } from '../../src/store/auth.store';
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const user = useAuthStore((s) => s.user);
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+
+  if (!isAuthenticated) return <Redirect href="/(auth)/login" />;
+  if (!user?.businessId) return <Redirect href="/onboarding" />;
 
   return (
     <Tabs

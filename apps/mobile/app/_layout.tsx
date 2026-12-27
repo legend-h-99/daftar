@@ -56,6 +56,9 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(auth)" />
+          <Stack.Screen name="onboarding" />
+          <Stack.Screen name="products" />
+          <Stack.Screen name="inventory" />
           <Stack.Screen name="(tabs)" />
         </Stack>
       </SafeAreaProvider>

@@ -1,11 +1,10 @@
 import { apiClient } from '../api';
+import { getAllPages } from './paged';
 
 export interface Customer {
   id: string;
   name: string;
-  phone?: string;
-  totalDebt: number; // "لي عند" amount
-  createdAt: string;
+  phone?: string | null;
 }
 
 export interface CreateCustomerPayload {
@@ -14,8 +13,7 @@ export interface CreateCustomerPayload {
 }
 
 export const customersService = {
-  list: () =>
-    apiClient.get<Customer[]>('/customers'),
+  list: () => getAllPages<Customer>('/customers'),
 
   get: (id: string) =>
     apiClient.get<Customer>(`/customers/${id}`),

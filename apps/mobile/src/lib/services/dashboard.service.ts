@@ -1,4 +1,5 @@
 import { apiClient } from '../api';
+import { riyadhMonth } from '../format';
 
 export interface DashboardSummary {
   totalSales: number;
@@ -10,7 +11,7 @@ export interface DashboardSummary {
 }
 
 export const dashboardService = {
-  summary: async (month = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`) => {
+  summary: async (month = riyadhMonth()) => {
     const response = await apiClient.get<DashboardSummary>('/dashboard/summary', {
       params: month ? { month } : undefined,
     });
