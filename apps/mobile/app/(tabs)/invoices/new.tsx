@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useRef } from 'react';
 import { Feather } from '@expo/vector-icons';
 import {
   View,
@@ -7,7 +7,6 @@ import {
   Modal,
   FlatList,
   Pressable,
-  Switch,
   Alert,
   TextInput as RNTextInput,
   KeyboardAvoidingView,
@@ -22,6 +21,7 @@ import { customersService, Customer } from '../../../src/lib/services/customers.
 import { productsService, Product } from '../../../src/lib/services/products.service';
 import { invoicesService } from '../../../src/lib/services/invoices.service';
 import { formatSAR as _formatSAR } from '../../../src/lib/format';
+import { useAuthStore } from '../../../src/store/auth.store';
 const formatSAR = (n: number) => _formatSAR(n, 2);
 
 interface LineItem {
@@ -37,11 +37,15 @@ const VAT_RATE = 0.15;
 export default function NewInvoiceScreen() {
   const insets = useSafeAreaInsets();
   const qc = useQueryClient();
+  const vatEnabled = useAuthStore((s) => s.user?.business?.vatEnabled ?? false);
+  const saveAttempt = useRef<{ payload: string; key: string } | null>(null);
 
   const [selectedCustomer, setSelectedCustomer] = useState<Customer | null>(null);
   const [lineItems, setLineItems] = useState<LineItem[]>([]);
-  const [vatEnabled, setVatEnabled] = useState(false);
   const [notes, setNotes] = useState('');
+  const [newCustomerName, setNewCustomerName] = useState('');
+  const [newCustomerPhone, setNewCustomerPhone] = useState('');
+  const [customerError, setCustomerError] = useState('');
 
   const [customerModalOpen, setCustomerModalOpen] = useState(false);
   const [productModalOpen, setProductModalOpen] = useState(false);
@@ -50,12 +54,12 @@ export default function NewInvoiceScreen() {
 
   const { data: customers = [] } = useQuery({
     queryKey: ['customers'],
-    queryFn: () => customersService.list().then((r) => r.data),
+    queryFn: () => customersService.list(),
   });
 
   const { data: products = [] } = useQuery({
     queryKey: ['products'],
-    queryFn: () => productsService.list().then((r) => r.data),
+    queryFn: () => productsService.list(),
   });
 
   const filteredCustomers = useMemo(
@@ -126,20 +130,43 @@ export default function NewInvoiceScreen() {
     setLineItems((prev) => prev.filter((item) => item.key !== key));
   }, []);
 
+  const addCustomerMutation = useMutation({
+    mutationFn: () => customersService.create({ name: newCustomerName.trim(), phone: newCustomerPhone.trim() || undefined }),
+    onSuccess: ({ data }) => {
+      setSelectedCustomer(data);
+      qc.invalidateQueries({ queryKey: ['customers'] });
+      setCustomerModalOpen(false);
+      setNewCustomerName('');
+      setNewCustomerPhone('');
+      setCustomerError('');
+    },
+    onError: () => setCustomerError('تعذر حفظ الزبون؛ حاول مرة أخرى'),
+  });
+
   const createMutation = useMutation({
-    mutationFn: () =>
-      invoicesService.create({
-        customerId: selectedCustomer?.id ?? '',
+    mutationFn: () => {
+      const payload = {
+        customerId: selectedCustomer?.id,
         items: lineItems.map((item) => ({
           productId: item.productId,
           name: item.name,
-          quantity: parseFloat(item.quantity) || 1,
+          quantity: Number(item.quantity),
           unitPrice: item.unitPrice,
         })),
         notes: notes.trim() || undefined,
-      }),
+      };
+      const signature = JSON.stringify(payload);
+      if (saveAttempt.current?.payload !== signature) {
+        saveAttempt.current = {
+          payload: signature,
+          key: `mobile_${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}`,
+        };
+      }
+      return invoicesService.create(payload, saveAttempt.current.key);
+    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['invoices'] });
+      qc.invalidateQueries({ queryKey: ['dashboard'] });
       router.back();
     },
     onError: () => {
@@ -149,8 +176,8 @@ export default function NewInvoiceScreen() {
 
   const canSubmit =
     selectedCustomer !== null &&
-    lineItems.length > 0 &&
-    lineItems.every((item) => parseFloat(item.quantity) > 0);
+    lineItems.length > 0 && lineItems.length <= 100 &&
+    lineItems.every((item) => Number.isFinite(Number(item.quantity)) && Number(item.quantity) > 0 && Number.isFinite(item.unitPrice) && item.unitPrice >= 0);
 
   return (
     <KeyboardAvoidingView
@@ -287,16 +314,7 @@ export default function NewInvoiceScreen() {
             <Text variant="body" color="inkSecondary">المجموع الفرعي</Text>
           </View>
 
-          <View style={styles.vatRow}>
-            <Switch
-              value={vatEnabled}
-              onValueChange={setVatEnabled}
-              trackColor={{ false: Colors.borderMedium, true: Colors.brandMid }}
-              thumbColor={vatEnabled ? Colors.brandDeep : Colors.inkTertiary}
-              accessibilityLabel="تفعيل ضريبة القيمة المضافة"
-            />
-            <Text variant="body" color="inkSecondary">ضريبة القيمة المضافة 15%</Text>
-          </View>
+          <Text variant="body" color="inkSecondary">{vatEnabled ? 'ضريبة القيمة المضافة 15% بحسب إعداد النشاط' : 'ضريبة القيمة المضافة غير مفعلة في إعداد النشاط'}</Text>
 
           {vatEnabled ? (
             <View style={styles.totalRow}>
@@ -348,6 +366,13 @@ export default function NewInvoiceScreen() {
               textAlign="right"
               autoFocus
             />
+          </View>
+
+          <View style={styles.newCustomerForm}>
+            <TextInput label="زبون جديد" placeholder="اسم الزبون" value={newCustomerName} onChangeText={setNewCustomerName} />
+            <TextInput label="رقم الجوال (اختياري)" placeholder="05xxxxxxxx" value={newCustomerPhone} onChangeText={setNewCustomerPhone} keyboardType="phone-pad" />
+            {customerError ? <Text variant="label" color="danger">{customerError}</Text> : null}
+            <Button title="إضافة الزبون" onPress={() => { if (newCustomerName.trim()) addCustomerMutation.mutate(); else setCustomerError('أدخل اسم الزبون'); }} disabled={addCustomerMutation.isPending} loading={addCustomerMutation.isPending} />
           </View>
 
           <FlatList
@@ -424,9 +449,10 @@ export default function NewInvoiceScreen() {
             )}
             ItemSeparatorComponent={() => <View style={styles.separator} />}
             ListEmptyComponent={
-              <Text variant="body" color="inkTertiary" style={styles.emptyModal}>
-                لا توجد منتجات
-              </Text>
+              <View style={styles.newCustomerForm}>
+                <Text variant="body" color="inkTertiary" style={styles.emptyModal}>لا توجد منتجات</Text>
+                <Button title="أضف منتجًا" onPress={() => { setProductModalOpen(false); router.push('/products/new'); }} />
+              </View>
             }
           />
         </View>
@@ -436,6 +462,7 @@ export default function NewInvoiceScreen() {
 }
 
 const styles = StyleSheet.create({
+  newCustomerForm: { gap: Spacing.sm, padding: Spacing.md },
   flex: { flex: 1, backgroundColor: Colors.surfaceApp },
 
   header: {

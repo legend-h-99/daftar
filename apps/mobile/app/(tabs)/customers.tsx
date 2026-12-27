@@ -1,9 +1,8 @@
 /**
  * الزباين — Customers screen ("لي عند")
  *
- * Shows each customer with avatar, name, phone, and total outstanding debt.
- * Debt amount is the most prominent element — styled box on the left side (RTL).
- * Sorted by debt descending so the biggest owed amount is first.
+ * The customer endpoint returns identity details. Receivables are shown on
+ * the dashboard until the API can provide a complete per-customer balance.
  */
 import React from 'react';
 import { Feather } from '@expo/vector-icons';
@@ -17,11 +16,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { customersService, Customer } from '../../src/lib/services/customers.service';
 import { Colors, Spacing, Radius, FontFamily } from '../../src/constants';
 import { Text, EmptyState } from '../../src/components/ui';
-import { formatSAR } from '../../src/lib/format';
 
 function CustomerRow({ customer }: { customer: Customer }) {
-  const hasDebt = (customer.totalDebt ?? 0) > 0;
-
   return (
     <View style={styles.row}>
       {/* Avatar — far right in RTL */}
@@ -41,18 +37,6 @@ function CustomerRow({ customer }: { customer: Customer }) {
         ) : null}
       </View>
 
-      {/* Debt box — far left in RTL */}
-      {hasDebt ? (
-        <View style={styles.debtBox}>
-          <Text style={styles.debtLabel}>لي عند</Text>
-          <Text style={styles.debtAmount}>{formatSAR(customer.totalDebt)}</Text>
-        </View>
-      ) : (
-        <View style={styles.settledBox}>
-          <Feather name="check" size={18} color={Colors.success} />
-          <Text style={styles.settledLabel}>مسوّى</Text>
-        </View>
-      )}
     </View>
   );
 }
@@ -60,26 +44,16 @@ function CustomerRow({ customer }: { customer: Customer }) {
 export default function CustomersScreen() {
   const insets = useSafeAreaInsets();
 
-  const { data, isLoading, isRefetching, refetch } = useQuery({
+  const { data, isLoading, isError, isRefetching, refetch } = useQuery({
     queryKey: ['customers'],
     queryFn: () => customersService.list(),
-    select: (res) =>
-      [...res.data].sort((a, b) => b.totalDebt - a.totalDebt),
   });
-
-  const totalOwed = (data ?? []).reduce((acc, c) => acc + c.totalDebt, 0);
 
   return (
     <View style={[styles.flex, { paddingTop: insets.top }]}>
       {/* Header */}
       <View style={styles.titleBar}>
         <Text variant="title">الزباين</Text>
-        {totalOwed > 0 ? (
-          <View style={styles.totalBadge}>
-            <Text style={styles.totalLabel}>إجمالي لي عند </Text>
-            <Text style={styles.totalAmount}>{formatSAR(totalOwed)}</Text>
-          </View>
-        ) : null}
       </View>
 
       <FlatList
@@ -91,9 +65,9 @@ export default function CustomersScreen() {
         onRefresh={refetch}
         refreshing={isRefetching}
         ListEmptyComponent={
-          isLoading ? (
+          isLoading || isError ? (
             <Text variant="body" color="inkSecondary" style={styles.loading}>
-              جاري التحميل…
+              {isError ? 'تعذر تحميل الزباين؛ اسحب للتحديث' : 'جاري التحميل…'}
             </Text>
           ) : (
             <EmptyState

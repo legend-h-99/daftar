@@ -54,14 +54,14 @@ function InvoiceRow({ invoice }: { invoice: Invoice }) {
     <Pressable
       onPress={() => router.push(`/(tabs)/invoices/${invoice.id}` as never)}
       accessibilityRole="button"
-      accessibilityLabel={`فاتورة ${invoice.customerName} بقيمة ${formatAmount(invoice.total)}`}
+      accessibilityLabel={`فاتورة ${invoice.customer?.name ?? 'بدون زبون'} بقيمة ${formatAmount(invoice.total)}`}
     >
       {({ pressed }) => (
         <View style={[styles.row, pressed && styles.rowPressed]}>
           {/* Right block: customer + badge */}
           <View style={styles.rowRight}>
             <Text variant="headline" style={styles.customerName}>
-              {invoice.customerName}
+              {invoice.customer?.name ?? 'بدون زبون'}
             </Text>
             <Badge variant={statusMap[invoice.status]} />
           </View>
@@ -70,7 +70,7 @@ function InvoiceRow({ invoice }: { invoice: Invoice }) {
           <View style={styles.rowLeft}>
             <Text style={styles.rowAmount}>{formatAmount(invoice.total)}</Text>
             <Text variant="label" color="inkTertiary" style={styles.rowDate}>
-              {formatDate(invoice.createdAt)}
+              {invoice.createdAt ? formatDate(invoice.createdAt) : ''}
             </Text>
           </View>
         </View>
@@ -83,14 +83,11 @@ export default function InvoicesScreen() {
   const insets = useSafeAreaInsets();
   const [filter, setFilter] = useState<FilterTab>('ALL');
 
-  const { data, isLoading, isRefetching, refetch } = useQuery({
-    queryKey: ['invoices', filter],
-    queryFn: () =>
-      invoicesService.list(
-        filter === 'ALL' ? {} : { status: filter as InvoiceStatus },
-      ),
-    select: (res) => res.data.data,
+  const { data, isLoading, isError, isRefetching, refetch } = useQuery({
+    queryKey: ['invoices'],
+    queryFn: () => invoicesService.list(),
   });
+  const visible = filter === 'ALL' ? data : data?.filter((invoice) => invoice.status === filter);
 
   return (
     <View style={[styles.flex, { paddingTop: insets.top }]}>
@@ -126,7 +123,7 @@ export default function InvoicesScreen() {
 
       {/* List */}
       <FlatList
-        data={data}
+        data={visible}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <InvoiceRow invoice={item} />}
         contentContainerStyle={styles.listContent}
@@ -134,9 +131,9 @@ export default function InvoicesScreen() {
         onRefresh={refetch}
         refreshing={isRefetching}
         ListEmptyComponent={
-          isLoading ? (
+          isLoading || isError ? (
             <Text variant="body" color="inkSecondary" style={styles.loading}>
-              جاري التحميل…
+              {isError ? 'تعذر تحميل الفواتير؛ اسحب للتحديث' : 'جاري التحميل…'}
             </Text>
           ) : (
             <EmptyState

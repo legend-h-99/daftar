@@ -55,7 +55,7 @@ export default function OtpScreen() {
     setLoading(true);
     try {
       await login(phone!, code);
-      router.replace('/(tabs)/dashboard');
+      router.replace(useAuthStore.getState().user?.businessId ? '/(tabs)/dashboard' : '/onboarding');
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data

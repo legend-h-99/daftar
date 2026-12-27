@@ -1,18 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Redirect, router } from 'expo-router';
+import { View, StyleSheet } from 'react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
 import * as SecureStore from 'expo-secure-store';
 import { useAuthStore, BIOMETRIC_KEY } from '../src/store/auth.store';
-import { apiClient, getToken, clearToken } from '../src/lib/api';
+import { getToken, clearToken } from '../src/lib/api';
+import { Button, Text } from '../src/components/ui';
+import { Colors, Spacing } from '../src/constants';
 
 export default function Index() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  const user = useAuthStore((s) => s.user);
   const isLoading = useAuthStore((s) => s.isLoading);
+  const sessionError = useAuthStore((s) => s.sessionError);
+  const loadMe = useAuthStore((s) => s.loadMe);
   const biometricAttempted = useRef(false);
   const [biometricPending, setBiometricPending] = useState(false);
 
   useEffect(() => {
-    if (isLoading || biometricAttempted.current) return;
+    if (isLoading || sessionError || biometricAttempted.current) return;
 
     async function tryBiometric() {
       biometricAttempted.current = true;
@@ -41,8 +47,9 @@ export default function Index() {
         if (result.success) {
           // Validate token is still accepted by the server before navigating
           try {
-            await apiClient.get('/auth/me');
-            router.replace('/(tabs)/dashboard');
+            await useAuthStore.getState().loadMe();
+            const state = useAuthStore.getState();
+            if (state.isAuthenticated) router.replace(state.user?.businessId ? '/(tabs)/dashboard' : '/onboarding');
           } catch {
             // Token expired or revoked — clear and go to login
             await clearToken();
@@ -71,11 +78,23 @@ export default function Index() {
         setBiometricPending(false);
       })();
     }
-  }, [isLoading, isAuthenticated]);
+  }, [isLoading, isAuthenticated, sessionError]);
 
   if (isLoading || biometricPending) return null;
 
+  if (sessionError) return (
+    <View style={styles.retry}>
+      <Text variant="title">تعذر الاتصال بدفتر</Text>
+      <Text variant="body" color="inkSecondary">حسابك محفوظ على الجهاز. تحقق من اتصالك ثم حاول ثانية.</Text>
+      <Button title="إعادة المحاولة" onPress={() => { void loadMe(); }} />
+    </View>
+  );
+
   return isAuthenticated
-    ? <Redirect href="/(tabs)/dashboard" />
+    ? <Redirect href={user?.businessId ? '/(tabs)/dashboard' : '/onboarding'} />
     : <Redirect href="/(auth)/login" />;
 }
+
+const styles = StyleSheet.create({
+  retry: { flex: 1, backgroundColor: Colors.surfaceApp, justifyContent: 'center', padding: Spacing.lg, gap: Spacing.md },
+});
